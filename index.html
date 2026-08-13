@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIC × RVCE | Samsung Innovation Campus @ RV College of Engineering</title>
+  <meta name="description" content="Samsung Innovation Campus at RV College of Engineering — a joint AI, IoT, and Coding & Programming upskilling programme by Samsung R&D Institute Bangalore (SRI-B) and RVCE." />
+  <meta name="keywords" content="Samsung Innovation Campus, RVCE, SIC, Samsung SRI-B, AI, IoT, Coding, Bangalore" />
+
+  <!-- Google Fonts: Space Grotesk (display), IBM Plex Sans (body), IBM Plex Mono (labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =============================================================
+       0. DESIGN TOKENS
+    ============================================================= */
+    :root {
+      --bg:           #05070f;
+      --bg-elev:      #0a0e22;
+      --glass:        rgba(255,255,255,0.045);
+      --glass-border: rgba(255,255,255,0.09);
+      --cyan:         #4fd8e8;
+      --violet:       #7c6fff;
+      --amber:        #ffb74d;
+      --text:         #f2f4ff;
+      --muted:        #8d93bd;
+      --line:         rgba(255,255,255,0.09);
+      --r-sm:         3px;
+      --r-md:         6px;
+      --f-display:    'Space Grotesk', sans-serif;
+      --f-body:       'IBM Plex Sans', sans-serif;
+      --f-mono:       'IBM Plex Mono', monospace;
+    }
+
+    /* =============================================================
+       1. RESET & BASE
+    ============================================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--f-body);
+      overflow-x: hidden;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    :focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 3px;
+      border-radius: var(--r-sm);
+    }
+    img, svg { display: block; }
+    a { text-decoration: none; }
+    ul { list-style: none; }
+
+    /* =============================================================
+       2. SCROLL PROGRESS BAR
+    ============================================================= */
+    #scroll-progress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan) 0%, var(--violet) 55%, var(--amber) 100%);
+      z-index: 9999;
+      pointer-events: none;
+      will-change: width;
+    }
+
+    /* =============================================================
+       3. CURSOR GLOW
+    ============================================================= */
+    #cursor-glow {
+      position: fixed;
+      width: 640px; height: 640px;
+      border-radius: 50%;
+      background: radial-gradient(circle,
+        rgba(79,216,232,0.09) 0%,
+        rgba(124,111,255,0.06) 45%,
+        transparent 70%);
+      pointer-events: none;
+      z-index: 2;
+      transform: translate(-50%,-50%);
+      left: -9999px; top: -9999px;
+      transition: opacity 0.4s;
+      will-change: left, top;
+    }
+    @media (pointer: coarse) { #cursor-glow { display: none; } }
+
+    /* =============================================================
+       4. AURORA BACKGROUND
+    ============================================================= */
+    .aurora {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .aurora-blob {
+      position: absolute;
+      border-radius: 50%;
+      mix-blend-mode: screen;
+      filter: blur(90px);
+      will-change: transform;
+    }
+    .aurora-blob--cyan {
+      width: 760px; height: 760px;
+      background: radial-gradient(circle, #4fd8e8 0%, transparent 70%);
+      opacity: 0.28;
+      top: -220px; left: -180px;
+      animation: aurora-1 28s ease-in-out infinite;
+    }
+    .aurora-blob--violet {
+      width: 860px; height: 860px;
+      background: radial-gradient(circle, #7c6fff 0%, transparent 70%);
+      opacity: 0.24;
+      bottom: -320px; right: -240px;
+      animation: aurora-2 36s ease-in-out infinite;
+      animation-delay: -13s;
+    }
+    .aurora-blob--indigo {
+      width: 620px; height: 620px;
+      background: radial-gradient(circle, #3b4af0 0%, transparent 70%);
+      opacity: 0.22;
+      top: 45%; left: 58%;
+      animation: aurora-3 24s ease-in-out infinite;
+      animation-delay: -7s;
+    }
+    @keyframes aurora-1 {
+      0%,100% { transform: translate(0,0) scale(1); }
+      33%      { transform: translate(90px,70px) scale(1.12); }
+      66%      { transform: translate(-50px,110px) scale(0.94); }
+    }
+    @keyframes aurora-2 {
+      0%,100% { transform: translate(0,0) scale(1); }
+      40%      { transform: translate(-90px,-70px) scale(1.18); }
+      72%      { transform: translate(70px,-40px) scale(0.88); }
+    }
+    @keyframes aurora-3 {
+      0%,100% { transform: translate(0,0) scale(1); }
+      50%      { transform: translate(-110px,90px) scale(1.22); }
+    }
+
+    /* =============================================================
+       5. CIRCUIT SVG LAYER
+    ============================================================= */
+    #circuit-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.11;
+    }
+
+    /* =============================================================
+       6. NAVIGATION
+    ============================================================= */
+    #main-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(20px,5vw,80px);
+      background: rgba(5,7,15,0.55);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.35s;
+    }
+    #main-nav.scrolled { border-bottom-color: var(--line); }
+
+    .nav-logo {
+      font-family: var(--f-display);
+      font-weight: 700;
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .status-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      flex-shrink: 0;
+      animation: blink 1.9s step-end infinite;
+    }
+    @keyframes blink {
+      0%,100% { opacity: 1; }
+      50%      { opacity: 0.1; }
+    }
+    .nav-links {
+      display: flex;
+      gap: clamp(18px,2.5vw,38px);
+    }
+    .nav-links a {
+      font-family: var(--f-mono);
+      font-size: 0.73rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      font-family: var(--f-mono);
+      font-size: 0.71rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--bg);
+      background: var(--cyan);
+      padding: 9px 20px;
+      border-radius: var(--r-sm);
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: #6de7f6; }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+    }
+    .hamburger span {
+      display: block;
+      width: 22px; height: 1.5px;
+      background: var(--text);
+      transition: transform 0.3s, opacity 0.3s;
+      border-radius: 1px;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 68px; left: 0; right: 0;
+      background: rgba(10,14,34,0.97);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--line);
+      z-index: 999;
+      padding: 24px clamp(20px,5vw,80px);
+      flex-direction: column;
+      gap: 4px;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      font-family: var(--f-mono);
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      transition: color 0.2s;
+    }
+    .mobile-nav a:hover { color: var(--cyan); }
+    .mobile-nav a:last-child { border-bottom: none; }
+
+    /* =============================================================
+       7. SHARED LAYOUT
+    ============================================================= */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 clamp(20px,5vw,80px);
+    }
+    section { position: relative; z-index: 5; }
+    .divider {
+      height: 1px;
+      background: var(--line);
+      position: relative;
+      z-index: 5;
+      margin: 0 clamp(20px,5vw,80px);
+    }
+    .eyebrow {
+      font-family: var(--f-mono);
+      font-size: 0.69rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 28px; height: 1px;
+      background: var(--cyan);
+      flex-shrink: 0;
+    }
+    .section-title {
+      font-family: var(--f-display);
+      font-weight: 700;
+      font-size: clamp(2rem,3.8vw,3rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+    }
+
+    /* =============================================================
+       8. SHIMMER GRADIENT TEXT
+    ============================================================= */
+    .shimmer-text {
+      background: linear-gradient(
+        135deg,
+        #ffffff 0%,
+        var(--cyan) 28%,
+        var(--violet) 58%,
+        #ffffff 100%
+      );
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      animation: shimmer 9s ease infinite;
+    }
+    @keyframes shimmer {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* =============================================================
+       9. BUTTONS
+    ============================================================= */
+    .btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--f-mono);
+      font-size: 0.73rem;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      padding: 14px 28px;
+      border-radius: var(--r-sm);
+      border: none;
+      cursor: pointer;
+      transition: transform 0.25s, filter 0.2s;
+      will-change: transform;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan) 0%, var(--violet) 100%);
+      color: var(--bg);
+      font-weight: 600;
+    }
+    .btn-primary:hover { filter: brightness(1.1); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--glass-border);
+    }
+    .btn-secondary:hover { border-color: var(--violet); color: var(--violet); }
+    .btn .ripple {
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+      animation: ripple 0.65s linear;
+      background: rgba(255,255,255,0.22);
+      pointer-events: none;
+    }
+    @keyframes ripple { to { transform: scale(5); opacity: 0; } }
+
+    /* =============================================================
+       10. HERO SECTION
+    ============================================================= */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 56px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 130px clamp(20px,5vw,80px) 90px;
+    }
+    .hero-headline {
+      font-family: var(--f-display);
+      font-weight: 700;
+      font-size: clamp(3.2rem,6.5vw,5.8rem);
+      line-height: 1.03;
+      letter-spacing: -0.035em;
+      margin-bottom: 30px;
+    }
+    .hero-sub {
+      font-size: clamp(0.93rem,1.4vw,1.08rem);
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 450px;
+      margin-bottom: 42px;
+    }
+    .hero-ctas {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 42px;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 36px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+    .hero-stat-label {
+      font-family: var(--f-mono);
+      font-size: 0.63rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .hero-stat-val {
+      font-family: var(--f-display);
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+    .hero-right {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      aspect-ratio: 1;
+    }
+    #hero-canvas {
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      position: relative;
+      z-index: 2;
+      display: block;
+    }
+    .ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px dashed rgba(79,216,232,0.22);
+      inset: -32px;
+      z-index: 1;
+      animation: spin-cw 42s linear infinite;
+    }
+    .ring-outer {
+      inset: -66px;
+      border-color: rgba(124,111,255,0.14);
+      animation: spin-ccw 62s linear infinite;
+    }
+    @keyframes spin-cw  { to { transform: rotate(360deg);  } }
+    @keyframes spin-ccw { to { transform: rotate(-360deg); } }
+
+    /* =============================================================
+       11. MARQUEE STRIP
+    ============================================================= */
+    .marquee-strip {
+      position: relative;
+      z-index: 10;
+      overflow: hidden;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 13px 0;
+    }
+    .marquee-track {
+      display: flex;
+      gap: 28px;
+      width: max-content;
+      animation: marquee 32s linear infinite;
+    }
+    .marquee-tag {
+      font-family: var(--f-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border: 1px solid var(--glass-border);
+      padding: 5px 13px;
+      border-radius: var(--r-sm);
+      white-space: nowrap;
+      transition: color 0.3s, border-color 0.3s;
+    }
+    .marquee-tag:hover { color: var(--cyan); border-color: rgba(79,216,232,0.4); }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* =============================================================
+       12. ABOUT SECTION
+    ============================================================= */
+    #about { padding: 120px 0; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: start;
+    }
+    .about-prose h2 {
+      font-family: var(--f-display);
+      font-weight: 700;
+      font-size: clamp(1.9rem,3.2vw,2.7rem);
+      line-height: 1.15;
+      letter-spacing: -0.022em;
+      margin-bottom: 26px;
+    }
+    .about-prose p {
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 16px;
+      font-size: 0.97rem;
+    }
+    .about-prose strong { color: var(--text); font-weight: 500; }
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--r-md);
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      overflow: hidden;
+      margin-top: 40px;
+    }
+    .strip-stat {
+      padding: 24px 18px;
+      text-align: center;
+      border-right: 1px solid var(--line);
+    }
+    .strip-stat:last-child { border-right: none; }
+    .strip-num {
+      font-family: var(--f-display);
+      font-weight: 700;
+      font-size: 2rem;
+      background: linear-gradient(135deg,var(--cyan),var(--violet));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .strip-label {
+      font-family: var(--f-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+    /* Spec card — glassmorphism */
+    .spec-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--r-md);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      padding: 34px;
+    }
+    .spec-card-head {
+      font-family: var(--f-display);
+      font-weight: 600;
+      font-size: 0.97rem;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 6px;
+    }
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .spec-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .spec-key {
+      font-family: var(--f-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      flex-shrink: 0;
+      width: 110px;
+      padding-top: 2px;
+    }
+    .spec-val {
+      font-size: 0.87rem;
+      color: var(--text);
+      text-align: right;
+      line-height: 1.55;
+    }
+
+    /* =============================================================
+       13. TRACKS SECTION
+    ============================================================= */
+    #tracks { padding: 120px 0; }
+    .section-header { margin-bottom: 60px; }
+    .tracks-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 22px;
+    }
+    .track-card {
+      position: relative;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--r-md);
+      padding: 38px 28px 32px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      transform-style: preserve-3d;
+      transition: border-color 0.3s, box-shadow 0.3s, transform 0.18s;
+      will-change: transform;
+      overflow: hidden;
+      cursor: default;
+    }
+    .track-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, var(--cyan) 50%, transparent 100%);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .track-card:hover,
+    .track-card:focus-within {
+      border-color: rgba(79,216,232,0.3);
+      box-shadow: 0 24px 64px rgba(79,216,232,0.07), 0 2px 20px rgba(124,111,255,0.06);
+    }
+    .track-card:hover::before,
+    .track-card:focus-within::before { opacity: 1; }
+    .track-index {
+      font-family: var(--f-mono);
+      font-size: 0.63rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 26px;
+    }
+    .track-icon {
+      width: 50px; height: 50px;
+      border: 1px solid var(--glass-border);
+      border-radius: var(--r-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+      margin-bottom: 22px;
+      background: rgba(79,216,232,0.04);
+    }
+    .track-name {
+      font-family: var(--f-display);
+      font-weight: 600;
+      font-size: 1.18rem;
+      letter-spacing: -0.01em;
+      margin-bottom: 14px;
+      line-height: 1.25;
+    }
+    .track-desc {
+      color: var(--muted);
+      font-size: 0.87rem;
+      line-height: 1.75;
+      margin-bottom: 28px;
+    }
+    .track-pins { display: flex; flex-wrap: wrap; gap: 7px; }
+    .pin {
+      font-family: var(--f-mono);
+      font-size: 0.63rem;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 4px 10px;
+      border-radius: 2px;
+      transition: color 0.25s, border-color 0.25s, background 0.25s;
+    }
+    .track-card:hover .pin,
+    .track-card:focus-within .pin {
+      color: var(--cyan);
+      border-color: rgba(79,216,232,0.35);
+      background: rgba(79,216,232,0.05);
+    }
+
+    /* =============================================================
+       14. MENTORS SECTION
+    ============================================================= */
+    #mentors { padding: 120px 0; }
+    .mentors-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 22px;
+      margin-top: 60px;
+    }
+    .mentor-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--r-md);
+      padding: 36px 22px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .mentor-badge {
+      font-family: var(--f-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 3px 11px;
+      border-radius: 2px;
+      margin-bottom: 6px;
+    }
+    .mentor-badge--sri {
+      color: var(--cyan);
+      border: 1px solid rgba(79,216,232,0.3);
+      background: rgba(79,216,232,0.06);
+    }
+    .mentor-badge--rvce {
+      color: var(--amber);
+      border: 1px solid rgba(255,183,77,0.3);
+      background: rgba(255,183,77,0.06);
+    }
+    .mentor-avatar {
+      width: 82px; height: 82px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(255,255,255,0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: var(--muted);
+      transition: border-color 0.3s;
+      margin: 4px 0;
+    }
+    .mentor-card:hover .mentor-avatar { border-color: rgba(255,255,255,0.38); }
+    .mentor-name {
+      font-style: italic;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+    .mentor-role {
+      font-family: var(--f-mono);
+      font-size: 0.65rem;
+      color: rgba(141,147,189,0.45);
+      letter-spacing: 0.04em;
+    }
+
+    /* =============================================================
+       15. JOURNEY TIMELINE
+    ============================================================= */
+    #journey { padding: 120px 0; }
+    .journey-center { text-align: center; }
+    .journey-center .eyebrow { justify-content: center; }
+    .timeline-wrap {
+      position: relative;
+      max-width: 680px;
+      margin: 64px auto 0;
+      padding-left: 58px;
+    }
+    .timeline-rail {
+      position: absolute;
+      left: 17px; top: 8px; bottom: 8px;
+      width: 2px;
+      background: var(--line);
+      border-radius: 2px;
+    }
+    .timeline-fill {
+      position: absolute;
+      left: 0; top: 0;
+      width: 100%; height: 0%;
+      background: linear-gradient(180deg, var(--cyan) 0%, var(--violet) 100%);
+      border-radius: 2px;
+      transition: height 0.12s linear;
+    }
+    .tl-item {
+      position: relative;
+      padding-bottom: 52px;
+      opacity: 0.38;
+      transition: opacity 0.5s;
+    }
+    .tl-item:last-child { padding-bottom: 0; }
+    .tl-item.active { opacity: 1; }
+    .tl-dot {
+      position: absolute;
+      left: -49px; top: 3px;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      border: 2px solid var(--line);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.4s, background 0.4s;
+    }
+    .tl-item.active .tl-dot {
+      border-color: var(--cyan);
+      background: rgba(79,216,232,0.12);
+    }
+    .tl-dot-core {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .tl-item.active .tl-dot-core { opacity: 1; }
+    .tl-step {
+      font-family: var(--f-mono);
+      font-size: 0.63rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 8px;
+    }
+    .tl-title {
+      font-family: var(--f-display);
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+    .tl-desc {
+      color: var(--muted);
+      font-size: 0.87rem;
+      line-height: 1.75;
+    }
+
+    /* =============================================================
+       16. IMPACT SECTION
+    ============================================================= */
+    #impact { padding: 120px 0; }
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--r-md);
+      background: var(--glass-border);
+      overflow: hidden;
+      margin-top: 60px;
+    }
+    .impact-cell {
+      background: var(--bg-elev);
+      padding: 42px 24px;
+      text-align: center;
+      border-right: 1px solid var(--glass-border);
+    }
+    .impact-cell:last-child { border-right: none; }
+    .impact-num {
+      font-family: var(--f-display);
+      font-weight: 700;
+      font-size: clamp(2.4rem,3.8vw,3.4rem);
+      line-height: 1;
+      background: linear-gradient(135deg, var(--cyan) 0%, var(--violet) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+    }
+    .impact-label {
+      font-family: var(--f-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* =============================================================
+       17. APPLY SECTION
+    ============================================================= */
+    #apply { padding: 120px 0; }
+    .apply-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .apply-inner .eyebrow { justify-content: center; }
+    .apply-headline {
+      font-family: var(--f-display);
+      font-weight: 700;
+      font-size: clamp(2.6rem,5.5vw,4.2rem);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      margin-bottom: 26px;
+    }
+    .apply-sub {
+      color: var(--muted);
+      font-size: 0.97rem;
+      line-height: 1.78;
+      margin-bottom: 42px;
+    }
+    .apply-btns {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+    .apply-note {
+      font-family: var(--f-mono);
+      font-size: 0.63rem;
+      letter-spacing: 0.07em;
+      color: rgba(141,147,189,0.45);
+      border: 1px dashed rgba(255,255,255,0.07);
+      padding: 10px 20px;
+      border-radius: var(--r-sm);
+      display: inline-block;
+    }
+
+    /* =============================================================
+       18. FOOTER
+    ============================================================= */
+    footer {
+      position: relative;
+      z-index: 5;
+      border-top: 1px solid var(--line);
+      padding: 50px clamp(20px,5vw,80px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .footer-brand {
+      font-family: var(--f-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+    .footer-right {
+      font-family: var(--f-mono);
+      font-size: 0.63rem;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      text-align: right;
+      line-height: 1.8;
+    }
+    .footer-disclaimer {
+      margin-top: 4px;
+      color: rgba(141,147,189,0.5);
+      font-size: 0.6rem;
+    }
+
+    /* =============================================================
+       19. PREFERS-REDUCED-MOTION
+    ============================================================= */
+    @media (prefers-reduced-motion: reduce) {
+      .aurora-blob,
+      .ring, .ring-outer,
+      .marquee-track,
+      .shimmer-text,
+      .status-dot {
+        animation: none !important;
+        transition: none !important;
+      }
+      html { scroll-behavior: auto; }
+      #hero-canvas { opacity: 0.4; }
+    }
+
+    /* =============================================================
+       20. RESPONSIVE
+    ============================================================= */
+    @media (max-width: 920px) {
+      #hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 110px;
+        gap: 40px;
+      }
+      .hero-right { order: -1; }
+      .canvas-wrap { max-width: 300px; margin: 0 auto; }
+      .hero-ctas, .hero-stats { justify-content: center; }
+      .eyebrow { justify-content: center; }
+      .hero-sub { margin-left: auto; margin-right: auto; }
+      .about-grid { grid-template-columns: 1fr; gap: 44px; }
+      .tracks-grid { grid-template-columns: 1fr; max-width: 500px; margin: 0 auto; }
+      .mentors-grid { grid-template-columns: repeat(2,1fr); }
+      .impact-grid { grid-template-columns: repeat(2,1fr); }
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+    }
+    @media (max-width: 600px) {
+      .mentors-grid { grid-template-columns: 1fr; }
+      .stat-strip { grid-template-columns: 1fr; }
+      .strip-stat { border-right: none; border-bottom: 1px solid var(--line); }
+      .strip-stat:last-child { border-bottom: none; }
+      .impact-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 400px) {
+      .impact-grid { grid-template-columns: 1fr; }
+      .impact-cell { border-right: none; border-bottom: 1px solid var(--glass-border); }
+      .impact-cell:last-child { border-bottom: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       SCROLL PROGRESS BAR
+  ============================================================ -->
+  <div id="scroll-progress" role="progressbar" aria-label="Page scroll progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+
+  <!-- ============================================================
+       CURSOR GLOW
+  ============================================================ -->
+  <div id="cursor-glow" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       AURORA BLOBS
+  ============================================================ -->
+  <div class="aurora" aria-hidden="true">
+    <div class="aurora-blob aurora-blob--cyan"></div>
+    <div class="aurora-blob aurora-blob--violet"></div>
+    <div class="aurora-blob aurora-blob--indigo"></div>
+  </div>
+
+  <!-- ============================================================
+       CIRCUIT SVG LAYER
+  ============================================================ -->
+  <svg id="circuit-layer" aria-hidden="true"
+       xmlns="http://www.w3.org/2000/svg"
+       viewBox="0 0 1440 900"
+       preserveAspectRatio="xMidYMid slice">
+    <!-- Path A: left side, cyan -->
+    <path id="path-a"
+          d="M 80 0 L 80 140 L 260 140 L 260 340 L 440 340 L 440 520 L 600 520 L 600 900"
+          fill="none" stroke="rgba(79,216,232,0.75)" stroke-width="1.5" stroke-dasharray="5 7"/>
+    <circle r="3.5" fill="#4fd8e8" opacity="0.9">
+      <animateMotion dur="9s" repeatCount="indefinite">
+        <mpath href="#path-a"/>
+      </animateMotion>
+    </circle>
+    <!-- Path B: right side, violet -->
+    <path id="path-b"
+          d="M 1020 0 L 1020 160 L 1200 160 L 1200 400 L 1380 400 L 1380 680 L 1440 680"
+          fill="none" stroke="rgba(124,111,255,0.6)" stroke-width="1.5" stroke-dasharray="5 7"/>
+    <circle r="3.5" fill="#7c6fff" opacity="0.9">
+      <animateMotion dur="12s" repeatCount="indefinite" begin="3.5s">
+        <mpath href="#path-b"/>
+      </animateMotion>
+    </circle>
+    <!-- Path C: middle, amber -->
+    <path id="path-c"
+          d="M 680 0 L 680 100 L 860 100 L 860 280 L 700 280 L 700 500 L 500 500 L 500 780 L 300 780 L 300 900"
+          fill="none" stroke="rgba(255,183,77,0.4)" stroke-width="1" stroke-dasharray="4 8"/>
+    <circle r="2.5" fill="#ffb74d" opacity="0.8">
+      <animateMotion dur="15s" repeatCount="indefinite" begin="7s">
+        <mpath href="#path-c"/>
+      </animateMotion>
+    </circle>
+    <!-- Junction dots -->
+    <circle cx="80"  cy="140" r="3"   fill="rgba(79,216,232,0.6)"/>
+    <circle cx="260" cy="140" r="3"   fill="rgba(79,216,232,0.6)"/>
+    <circle cx="260" cy="340" r="3"   fill="rgba(79,216,232,0.6)"/>
+    <circle cx="440" cy="340" r="3"   fill="rgba(79,216,232,0.6)"/>
+    <circle cx="440" cy="520" r="3"   fill="rgba(79,216,232,0.6)"/>
+    <circle cx="1020" cy="160" r="3"  fill="rgba(124,111,255,0.5)"/>
+    <circle cx="1200" cy="160" r="3"  fill="rgba(124,111,255,0.5)"/>
+    <circle cx="1200" cy="400" r="3"  fill="rgba(124,111,255,0.5)"/>
+    <circle cx="1380" cy="400" r="3"  fill="rgba(124,111,255,0.5)"/>
+    <circle cx="680"  cy="100" r="2.5" fill="rgba(255,183,77,0.45)"/>
+    <circle cx="860"  cy="100" r="2.5" fill="rgba(255,183,77,0.45)"/>
+    <circle cx="860"  cy="280" r="2.5" fill="rgba(255,183,77,0.45)"/>
+    <circle cx="700"  cy="280" r="2.5" fill="rgba(255,183,77,0.45)"/>
+  </svg>
+
+  <!-- ============================================================
+       NAVIGATION
+  ============================================================ -->
+  <nav id="main-nav" role="navigation" aria-label="Main navigation">
+    <a href="#" class="nav-logo" aria-label="SIC × RVCE Home">
+      <span class="status-dot" aria-label="Programme active"></span>
+      SIC &times; RVCE
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="#about">About</a></li>
+      <li><a href="#tracks">Tracks</a></li>
+      <li><a href="#mentors">Mentors</a></li>
+      <li><a href="#journey">Journey</a></li>
+      <li><a href="#apply">Apply</a></li>
+    </ul>
+    <a href="#apply" class="nav-cta" id="nav-apply-btn">Apply Now</a>
+    <button class="hamburger" id="hamburger"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile nav drawer -->
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+    <a href="#about"   onclick="closeMobileNav()">About</a>
+    <a href="#tracks"  onclick="closeMobileNav()">Tracks</a>
+    <a href="#mentors" onclick="closeMobileNav()">Mentors</a>
+    <a href="#journey" onclick="closeMobileNav()">Journey</a>
+    <a href="#apply"   onclick="closeMobileNav()">Apply</a>
+  </nav>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section id="hero" aria-label="Hero">
+    <div class="hero-left">
+      <p class="eyebrow">Samsung Innovation Campus &times; RVCE</p>
+      <h1 class="hero-headline shimmer-text">
+        Where<br>builders<br>get made.
+      </h1>
+      <p class="hero-sub">
+        A joint tech upskilling initiative by Samsung R&amp;D Institute Bangalore
+        (SRI-B) and RV College of Engineering — training the next generation
+        in AI, IoT, and modern software development.
+      </p>
+      <div class="hero-ctas">
+        <a href="#apply"  class="btn btn-primary  magnetic" id="hero-apply-btn">Apply Now &#8599;</a>
+        <a href="#tracks" class="btn btn-secondary magnetic" id="hero-tracks-btn">View Tracks &rarr;</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <p class="hero-stat-label">Tracks</p>
+          <p class="hero-stat-val">03</p>
+        </div>
+        <div>
+          <p class="hero-stat-label">Format</p>
+          <p class="hero-stat-val">Offline + Online</p>
+        </div>
+        <div>
+          <p class="hero-stat-label">Capstone</p>
+          <p class="hero-stat-val">Real-world Project</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="canvas-wrap">
+        <canvas id="hero-canvas"
+                aria-label="Animated particle constellation"
+                role="img"></canvas>
+        <div class="ring"       aria-hidden="true"></div>
+        <div class="ring ring-outer" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       MARQUEE TICKER
+  ============================================================ -->
+  <div class="marquee-strip" aria-hidden="true" role="presentation">
+    <div class="marquee-track" id="marquee-track">
+      <span class="marquee-tag">Artificial Intelligence</span>
+      <span class="marquee-tag">Internet of Things</span>
+      <span class="marquee-tag">Coding &amp; Programming</span>
+      <span class="marquee-tag">Samsung SRI-B</span>
+      <span class="marquee-tag">RVCE Bengaluru</span>
+      <span class="marquee-tag">Machine Learning</span>
+      <span class="marquee-tag">Embedded Systems</span>
+      <span class="marquee-tag">Deep Learning</span>
+      <span class="marquee-tag">Python</span>
+      <span class="marquee-tag">Data Structures</span>
+      <span class="marquee-tag">Capstone Project</span>
+      <span class="marquee-tag">Industry Mentors</span>
+      <span class="marquee-tag">Neural Networks</span>
+      <span class="marquee-tag">Edge Computing</span>
+      <!-- Duplicate for seamless infinite loop -->
+      <span class="marquee-tag">Artificial Intelligence</span>
+      <span class="marquee-tag">Internet of Things</span>
+      <span class="marquee-tag">Coding &amp; Programming</span>
+      <span class="marquee-tag">Samsung SRI-B</span>
+      <span class="marquee-tag">RVCE Bengaluru</span>
+      <span class="marquee-tag">Machine Learning</span>
+      <span class="marquee-tag">Embedded Systems</span>
+      <span class="marquee-tag">Deep Learning</span>
+      <span class="marquee-tag">Python</span>
+      <span class="marquee-tag">Data Structures</span>
+      <span class="marquee-tag">Capstone Project</span>
+      <span class="marquee-tag">Industry Mentors</span>
+      <span class="marquee-tag">Neural Networks</span>
+      <span class="marquee-tag">Edge Computing</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ============================================================
+       ABOUT
+  ============================================================ -->
+  <section id="about" aria-labelledby="about-h">
+    <div class="container">
+      <div class="about-grid">
+
+        <div class="about-prose">
+          <p class="eyebrow">About the Programme</p>
+          <h2 id="about-h">A partnership<br>built for depth.</h2>
+          <p>
+            Samsung Innovation Campus (SIC) is Samsung's global digital upskilling
+            initiative, equipping young talent with the skills most demanded by the
+            technology economy. In partnership with
+            <strong>RV College of Engineering</strong> — one of India's premier
+            autonomous engineering institutions — Samsung R&amp;D Institute Bangalore
+            brings SIC's rigorous curriculum directly to the RVCE campus.
+          </p>
+          <p>
+            The programme blends structured theoretical modules with intensive
+            applied lab sessions, guided by mentors drawn from SRI-B's research
+            teams and RVCE's own faculty. Students graduate with a Samsung SIC
+            certificate and a portfolio-ready capstone project built against
+            real-world problem statements.
+          </p>
+
+          <div class="stat-strip">
+            <div class="strip-stat">
+              <div class="strip-num">03</div>
+              <div class="strip-label">Tracks Offered</div>
+            </div>
+            <div class="strip-stat">
+              <!-- PLACEHOLDER: Cohort size is RVCE-specific. Add when confirmed. -->
+              <div class="strip-num" style="-webkit-text-fill-color:var(--muted);background:none;">&#8212;</div>
+              <div class="strip-label">Cohort Size<br><em style="font-style:italic;opacity:.5;font-size:.58rem;">(add # when confirmed)</em></div>
+            </div>
+            <div class="strip-stat">
+              <div class="strip-num">1:8</div>
+              <div class="strip-label">Mentor Ratio</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="spec-card">
+            <p class="spec-card-head">Programme Specification</p>
+            <div class="spec-row">
+              <span class="spec-key">Delivered by</span>
+              <span class="spec-val">Samsung R&amp;D Institute Bangalore (SRI-B)</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">Hosted at</span>
+              <span class="spec-val">RV College of Engineering, Bengaluru</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">Format</span>
+              <span class="spec-val">Offline classroom + Online modules</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">Tracks</span>
+              <span class="spec-val">AI &middot; IoT &middot; Coding &amp; Programming</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">Capstone</span>
+              <span class="spec-val">Real-world project, industry-reviewed</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">Outcome</span>
+              <span class="spec-val">Samsung SIC Certificate of Completion</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============================================================
+       TRACKS
+  ============================================================ -->
+  <section id="tracks" aria-labelledby="tracks-h">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">What you'll learn</p>
+        <h2 id="tracks-h" class="section-title shimmer-text">Three tracks.<br>One foundation.</h2>
+      </div>
+
+      <div class="tracks-grid">
+
+        <article class="track-card" id="track-01" tabindex="0"
+                 aria-label="Track 01: Coding and Programming">
+          <div class="track-index">Track 01</div>
+          <div class="track-icon" aria-hidden="true">&#9000;</div>
+          <h3 class="track-name">Coding &amp;<br>Programming</h3>
+          <p class="track-desc">
+            Build rock-solid fundamentals in algorithmic thinking, data structures,
+            and software engineering principles — the language-agnostic backbone
+            every serious developer needs.
+          </p>
+          <div class="track-pins" aria-label="Topics covered">
+            <span class="pin">Python</span>
+            <span class="pin">DSA</span>
+            <span class="pin">OOP</span>
+            <span class="pin">Algorithms</span>
+            <span class="pin">Problem Solving</span>
+          </div>
+        </article>
+
+        <article class="track-card" id="track-02" tabindex="0"
+                 aria-label="Track 02: Artificial Intelligence">
+          <div class="track-index">Track 02</div>
+          <div class="track-icon" aria-hidden="true">&#129504;</div>
+          <h3 class="track-name">Artificial<br>Intelligence</h3>
+          <p class="track-desc">
+            From mathematical underpinnings to applied ML and neural networks —
+            learn to build, train, and deploy intelligent systems using frameworks
+            trusted at industry scale.
+          </p>
+          <div class="track-pins" aria-label="Topics covered">
+            <span class="pin">ML</span>
+            <span class="pin">Deep Learning</span>
+            <span class="pin">Computer Vision</span>
+            <span class="pin">NLP</span>
+            <span class="pin">TensorFlow</span>
+          </div>
+        </article>
+
+        <article class="track-card" id="track-03" tabindex="0"
+                 aria-label="Track 03: Internet of Things">
+          <div class="track-index">Track 03</div>
+          <div class="track-icon" aria-hidden="true">&#128225;</div>
+          <h3 class="track-name">Internet<br>of Things</h3>
+          <p class="track-desc">
+            Bridge hardware and software to build real sensing systems.
+            Covers embedded programming, sensor integration, wireless protocols,
+            and cloud connectivity — from breadboard to deployment.
+          </p>
+          <div class="track-pins" aria-label="Topics covered">
+            <span class="pin">Embedded C</span>
+            <span class="pin">MQTT</span>
+            <span class="pin">Edge AI</span>
+            <span class="pin">Sensors</span>
+            <span class="pin">Cloud IoT</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============================================================
+       MENTORS
+       NOTE: All cards are intentionally empty templates.
+       Do NOT fill with invented names or roles.
+       Replace placeholders only when real data is confirmed.
+  ============================================================ -->
+  <section id="mentors" aria-labelledby="mentors-h">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">Guided by experts</p>
+        <h2 id="mentors-h" class="section-title">The Mentor Network</h2>
+      </div>
+
+      <div class="mentors-grid">
+
+        <!-- Samsung SRI-B mentors (slots 1–3) — PLACEHOLDER -->
+        <div class="mentor-card" aria-label="Samsung SRI-B mentor slot 1 (template)">
+          <span class="mentor-badge mentor-badge--sri">Samsung &middot; SRI-B</span>
+          <div class="mentor-avatar" aria-hidden="true">+</div>
+          <!-- PLACEHOLDER: Replace with real mentor name -->
+          <p class="mentor-name">Add name</p>
+          <!-- PLACEHOLDER: Replace with real role and designation -->
+          <p class="mentor-role">Add role &middot; Add designation</p>
+        </div>
+
+        <div class="mentor-card" aria-label="Samsung SRI-B mentor slot 2 (template)">
+          <span class="mentor-badge mentor-badge--sri">Samsung &middot; SRI-B</span>
+          <div class="mentor-avatar" aria-hidden="true">+</div>
+          <p class="mentor-name">Add name</p>
+          <p class="mentor-role">Add role &middot; Add designation</p>
+        </div>
+
+        <div class="mentor-card" aria-label="Samsung SRI-B mentor slot 3 (template)">
+          <span class="mentor-badge mentor-badge--sri">Samsung &middot; SRI-B</span>
+          <div class="mentor-avatar" aria-hidden="true">+</div>
+          <p class="mentor-name">Add name</p>
+          <p class="mentor-role">Add role &middot; Add designation</p>
+        </div>
+
+        <!-- RVCE faculty mentors (slots 4–6) — PLACEHOLDER -->
+        <div class="mentor-card" aria-label="RVCE faculty mentor slot 1 (template)">
+          <span class="mentor-badge mentor-badge--rvce">Faculty &middot; RVCE</span>
+          <div class="mentor-avatar" aria-hidden="true">+</div>
+          <!-- PLACEHOLDER: Replace with real faculty name -->
+          <p class="mentor-name">Add name</p>
+          <!-- PLACEHOLDER: Replace with real role and department -->
+          <p class="mentor-role">Add role &middot; Add department</p>
+        </div>
+
+        <div class="mentor-card" aria-label="RVCE faculty mentor slot 2 (template)">
+          <span class="mentor-badge mentor-badge--rvce">Faculty &middot; RVCE</span>
+          <div class="mentor-avatar" aria-hidden="true">+</div>
+          <p class="mentor-name">Add name</p>
+          <p class="mentor-role">Add role &middot; Add department</p>
+        </div>
+
+        <div class="mentor-card" aria-label="RVCE faculty mentor slot 3 (template)">
+          <span class="mentor-badge mentor-badge--rvce">Faculty &middot; RVCE</span>
+          <div class="mentor-avatar" aria-hidden="true">+</div>
+          <p class="mentor-name">Add name</p>
+          <p class="mentor-role">Add role &middot; Add department</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============================================================
+       JOURNEY TIMELINE
+  ============================================================ -->
+  <section id="journey" aria-labelledby="journey-h">
+    <div class="container">
+      <div class="section-header journey-center">
+        <p class="eyebrow">How it unfolds</p>
+        <h2 id="journey-h" class="section-title">The programme,<br>step by step.</h2>
+      </div>
+
+      <div class="timeline-wrap" id="timeline-wrap">
+        <div class="timeline-rail">
+          <div class="timeline-fill" id="timeline-fill"></div>
+        </div>
+
+        <div class="tl-item" data-step="0">
+          <div class="tl-dot"><div class="tl-dot-core"></div></div>
+          <p class="tl-step">Step 01</p>
+          <h3 class="tl-title">Induction &amp; Track Selection</h3>
+          <p class="tl-desc">
+            Orientation to the programme structure, SRI-B and RVCE faculty
+            introductions, and guided track selection based on academic background
+            and career interests.
+          </p>
+        </div>
+
+        <div class="tl-item" data-step="1">
+          <div class="tl-dot"><div class="tl-dot-core"></div></div>
+          <p class="tl-step">Step 02</p>
+          <h3 class="tl-title">Core Training</h3>
+          <p class="tl-desc">
+            Structured classroom sessions at RVCE and self-paced online modules
+            covering the theoretical and practical foundations of the chosen track,
+            with weekly assessments.
+          </p>
+        </div>
+
+        <div class="tl-item" data-step="2">
+          <div class="tl-dot"><div class="tl-dot-core"></div></div>
+          <p class="tl-step">Step 03</p>
+          <h3 class="tl-title">Applied Labs &amp; Mini-Projects</h3>
+          <p class="tl-desc">
+            Hands-on lab sessions where concepts are applied to increasingly
+            complex mini-projects, reviewed and evaluated by Samsung engineers
+            and RVCE faculty.
+          </p>
+        </div>
+
+        <div class="tl-item" data-step="3">
+          <div class="tl-dot"><div class="tl-dot-core"></div></div>
+          <p class="tl-step">Step 04</p>
+          <h3 class="tl-title">Capstone Project</h3>
+          <p class="tl-desc">
+            Teams tackle a real-world problem statement sourced from Samsung's
+            R&amp;D ecosystem — building complete end-to-end solutions under
+            close mentorship from both SRI-B researchers and RVCE faculty.
+          </p>
+        </div>
+
+        <div class="tl-item" data-step="4">
+          <div class="tl-dot"><div class="tl-dot-core"></div></div>
+          <p class="tl-step">Step 05</p>
+          <h3 class="tl-title">Demo Day &amp; Certification</h3>
+          <p class="tl-desc">
+            Final presentations to a joint Samsung SRI-B and RVCE panel.
+            High-performing students receive the Samsung SIC Certificate of
+            Completion and are considered for internship and research
+            opportunities at SRI-B.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============================================================
+       IMPACT  (count-up animation)
+       Network figures are approximate based on public Samsung SIC data.
+  ============================================================ -->
+  <section id="impact" aria-labelledby="impact-h">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">Scale of reach</p>
+        <h2 id="impact-h" class="section-title shimmer-text">Impact, by<br>the numbers.</h2>
+      </div>
+
+      <div class="impact-grid">
+        <div class="impact-cell">
+          <div class="impact-num" id="stat-campuses" data-target="200" data-suffix="+">0</div>
+          <p class="impact-label">Partner Campuses<br>across India (SIC Network)</p>
+        </div>
+        <div class="impact-cell">
+          <div class="impact-num" id="stat-students" data-target="100000" data-suffix="+">0</div>
+          <p class="impact-label">Students Trained<br>Network-wide</p>
+        </div>
+        <div class="impact-cell">
+          <div class="impact-num" id="stat-years" data-target="10" data-suffix="+">0</div>
+          <p class="impact-label">Years of SIC<br>Programme Globally</p>
+        </div>
+        <div class="impact-cell">
+          <!-- PLACEHOLDER: RVCE cohort count — add when officially confirmed -->
+          <div class="impact-num" style="-webkit-text-fill-color:var(--muted);background:none;font-size:2rem;">Add #</div>
+          <p class="impact-label">Students Enrolled<br>at RVCE (This Cohort)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============================================================
+       APPLY
+  ============================================================ -->
+  <section id="apply" aria-labelledby="apply-h">
+    <div class="container">
+      <div class="apply-inner">
+        <p class="eyebrow">Ready to build?</p>
+
+        <!-- PLACEHOLDER: Update with application deadline once confirmed -->
+        <h2 id="apply-h" class="apply-headline shimmer-text">
+          Build something<br>that matters.
+        </h2>
+
+        <p class="apply-sub">
+          Applications for the current cohort at RVCE are managed through the
+          college portal. Speak to your department coordinator or watch the
+          SRI-B official channels for eligibility criteria and intake details.
+        </p>
+
+        <div class="apply-btns">
+          <!-- PLACEHOLDER: Replace href="#" with the real application form URL before publishing -->
+          <a href="#" class="btn btn-primary magnetic" id="apply-start-btn"
+             aria-label="Start Application (placeholder link — update before publishing)">
+            Start Application &#8599;
+          </a>
+          <!-- PLACEHOLDER: Replace href="#" with the real brochure PDF URL before publishing -->
+          <a href="#" class="btn btn-secondary magnetic" id="apply-brochure-btn"
+             aria-label="Download Brochure (placeholder link — update before publishing)">
+            Download Brochure &darr;
+          </a>
+        </div>
+
+        <!-- NOTE TO EDITOR: Both button hrefs above are placeholders.
+             Replace with real application form URL and brochure PDF URL before publishing. -->
+        <p class="apply-note">
+          &#9888; Both buttons link to placeholder URLs — swap for real form &amp; brochure links before publishing.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer role="contentinfo">
+    <div class="footer-brand">SIC &times; RVCE</div>
+    <div class="footer-right">
+      <div>&copy; 2024 Samsung Innovation Campus at RV College of Engineering</div>
+      <div class="footer-disclaimer">
+        Concept site &mdash; not an official Samsung or RVCE publication.<br>
+        Samsung R&amp;D Institute Bangalore &middot; RV College of Engineering, Bengaluru
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    'use strict';
+
+    /* -------------------------------------------------------
+       FEATURE DETECTION
+    ------------------------------------------------------- */
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isFinePointer  = window.matchMedia('(pointer: fine)').matches;
+
+    /* -------------------------------------------------------
+       SCROLL PROGRESS BAR
+    ------------------------------------------------------- */
+    const scrollBar = document.getElementById('scroll-progress');
+    function updateScrollBar() {
+      const pct = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight) * 100;
+      scrollBar.style.width = Math.min(pct, 100) + '%';
+      scrollBar.setAttribute('aria-valuenow', Math.round(pct));
+    }
+    window.addEventListener('scroll', updateScrollBar, { passive: true });
+
+    /* -------------------------------------------------------
+       NAV: solid border on scroll
+    ------------------------------------------------------- */
+    const mainNav = document.getElementById('main-nav');
+    window.addEventListener('scroll', () => {
+      mainNav.classList.toggle('scrolled', window.scrollY > 50);
+    }, { passive: true });
+
+    /* -------------------------------------------------------
+       HAMBURGER / MOBILE NAV
+    ------------------------------------------------------- */
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobile-nav');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = mobileNav.classList.toggle('open');
+      hamburger.classList.toggle('open', isOpen);
+      hamburger.setAttribute('aria-expanded', String(isOpen));
+      hamburger.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+    });
+
+    function closeMobileNav() {
+      mobileNav.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      hamburger.setAttribute('aria-label', 'Open navigation menu');
+    }
+
+    /* -------------------------------------------------------
+       CURSOR GLOW  (desktop/fine-pointer only)
+    ------------------------------------------------------- */
+    if (!prefersReduced && isFinePointer) {
+      const glow = document.getElementById('cursor-glow');
+      let cx = -9999, cy = -9999, tx = -9999, ty = -9999, visible = false;
+
+      document.addEventListener('mousemove', e => {
+        tx = e.clientX; ty = e.clientY;
+        if (!visible) {
+          cx = tx; cy = ty;
+          glow.style.left    = cx + 'px';
+          glow.style.top     = cy + 'px';
+          glow.style.opacity = '1';
+          visible = true;
+        }
+      });
+      document.addEventListener('mouseleave', () => {
+        glow.style.opacity = '0';
+        visible = false;
+      });
+
+      (function lerpGlow() {
+        cx += (tx - cx) * 0.09;
+        cy += (ty - cy) * 0.09;
+        glow.style.left = cx + 'px';
+        glow.style.top  = cy + 'px';
+        requestAnimationFrame(lerpGlow);
+      })();
+    }
+
+    /* -------------------------------------------------------
+       HERO CANVAS — PARTICLE CONSTELLATION
+    ------------------------------------------------------- */
+    (function () {
+      const canvas = document.getElementById('hero-canvas');
+      if (!canvas) return;
+      const ctx  = canvas.getContext('2d');
+      const wrap = canvas.parentElement;
+      const N    = 40;    // node count
+      const LD   = 115;   // link distance between nodes
+      const CD   = 155;   // cursor-to-node link distance
+
+      let W, H, nodes = [];
+      let mx = -9999, my = -9999; // cursor in viewport coords
+
+      function resize() {
+        const r = wrap.getBoundingClientRect();
+        W = canvas.width  = r.width;
+        H = canvas.height = r.height;
+      }
+
+      function makeNode() {
+        return {
+          x: Math.random() * W, y: Math.random() * H,
+          vx: (Math.random() - 0.5) * 0.38,
+          vy: (Math.random() - 0.5) * 0.38,
+          r:  Math.random() * 1.5 + 1.0,
+        };
+      }
+
+      function cursorLocal() {
+        const r = canvas.getBoundingClientRect();
+        const lx = mx - r.left, ly = my - r.top;
+        if (lx < 0 || lx > r.width || ly < 0 || ly > r.height) return null;
+        return { x: lx * (W / r.width), y: ly * (H / r.height) };
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, W, H);
+
+        if (!prefersReduced) {
+          for (const n of nodes) {
+            n.x += n.vx; n.y += n.vy;
+            if (n.x < 0 || n.x > W) n.vx *= -1;
+            if (n.y < 0 || n.y > H) n.vy *= -1;
+          }
+        }
+
+        // Node-to-node lines (cyan)
+        for (let i = 0; i < nodes.length; i++) {
+          for (let j = i + 1; j < nodes.length; j++) {
+            const dx = nodes[i].x - nodes[j].x;
+            const dy = nodes[i].y - nodes[j].y;
+            const d  = Math.sqrt(dx*dx + dy*dy);
+            if (d < LD) {
+              ctx.beginPath();
+              ctx.moveTo(nodes[i].x, nodes[i].y);
+              ctx.lineTo(nodes[j].x, nodes[j].y);
+              ctx.strokeStyle = `rgba(79,216,232,${(1 - d / LD) * 0.35})`;
+              ctx.lineWidth   = 0.7;
+              ctx.stroke();
+            }
+          }
+        }
+
+        // Cursor-to-node lines (violet)
+        const cur = cursorLocal();
+        if (cur) {
+          for (const n of nodes) {
+            const dx = n.x - cur.x, dy = n.y - cur.y;
+            const d  = Math.sqrt(dx*dx + dy*dy);
+            if (d < CD) {
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(cur.x, cur.y);
+              ctx.strokeStyle = `rgba(124,111,255,${(1 - d / CD) * 0.65})`;
+              ctx.lineWidth   = 0.9;
+              ctx.stroke();
+            }
+          }
+        }
+
+        // Nodes
+        for (const n of nodes) {
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(79,216,232,0.78)';
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+
+      document.addEventListener('mousemove',  e => { mx = e.clientX; my = e.clientY; });
+      document.addEventListener('mouseleave', ()  => { mx = -9999; my = -9999; });
+      window.addEventListener('resize', () => { resize(); nodes = Array.from({length:N}, makeNode); }, { passive: true });
+
+      resize();
+      nodes = Array.from({ length: N }, makeNode);
+      draw();
+    })();
+
+    /* -------------------------------------------------------
+       RIPPLE EFFECT ON BUTTONS
+    ------------------------------------------------------- */
+    document.querySelectorAll('.btn').forEach(btn => {
+      btn.addEventListener('click', e => {
+        const r    = btn.getBoundingClientRect();
+        const size = Math.max(r.width, r.height);
+        const span = document.createElement('span');
+        span.className = 'ripple';
+        span.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - r.left - size/2}px;top:${e.clientY - r.top - size/2}px`;
+        btn.appendChild(span);
+        setTimeout(() => span.remove(), 750);
+      });
+    });
+
+    /* -------------------------------------------------------
+       MAGNETIC BUTTONS
+    ------------------------------------------------------- */
+    if (!prefersReduced && isFinePointer) {
+      document.querySelectorAll('.magnetic').forEach(el => {
+        el.addEventListener('mousemove', e => {
+          const r  = el.getBoundingClientRect();
+          const dx = e.clientX - (r.left + r.width  / 2);
+          const dy = e.clientY - (r.top  + r.height / 2);
+          el.style.transform = `translate(${dx * 0.28}px, ${dy * 0.28}px)`;
+        });
+        el.addEventListener('mouseleave', () => { el.style.transform = 'translate(0,0)'; });
+      });
+    }
+
+    /* -------------------------------------------------------
+       3D TILT ON TRACK CARDS
+    ------------------------------------------------------- */
+    if (!prefersReduced && isFinePointer) {
+      document.querySelectorAll('.track-card').forEach(card => {
+        card.addEventListener('mousemove', e => {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width  - 0.5;
+          const y = (e.clientY - r.top)  / r.height - 0.5;
+          card.style.transform =
+            `perspective(820px) rotateY(${x * 13}deg) rotateX(${-y * 13}deg) translateZ(10px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform =
+            'perspective(820px) rotateY(0deg) rotateX(0deg) translateZ(0)';
+        });
+      });
+    }
+
+    /* -------------------------------------------------------
+       MARQUEE: pause on hover
+    ------------------------------------------------------- */
+    if (!prefersReduced) {
+      const strip = document.querySelector('.marquee-strip');
+      const track = document.getElementById('marquee-track');
+      if (strip && track) {
+        strip.addEventListener('mouseenter', () => { track.style.animationPlayState = 'paused'; });
+        strip.addEventListener('mouseleave', () => { track.style.animationPlayState = 'running'; });
+      }
+    }
+
+    /* -------------------------------------------------------
+       TIMELINE: scroll-fill + IntersectionObserver per-node
+    ------------------------------------------------------- */
+    (function () {
+      const wrap  = document.getElementById('timeline-wrap');
+      const fill  = document.getElementById('timeline-fill');
+      const items = document.querySelectorAll('.tl-item');
+      if (!wrap || !fill) return;
+
+      // Light up individual nodes
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
+      }, { threshold: 0.45 });
+      items.forEach(el => io.observe(el));
+
+      // Continuous fill based on scroll position
+      function updateFill() {
+        const rect  = wrap.getBoundingClientRect();
+        const ratio = (window.innerHeight * 0.5 - rect.top) / rect.height;
+        fill.style.height = Math.max(0, Math.min(100, ratio * 100)) + '%';
+      }
+      window.addEventListener('scroll', updateFill, { passive: true });
+      updateFill();
+    })();
+
+    /* -------------------------------------------------------
+       COUNT-UP ANIMATION FOR IMPACT STATS
+    ------------------------------------------------------- */
+    (function () {
+      const targets = document.querySelectorAll('.impact-num[data-target]');
+      const seen    = new Set();
+
+      function fmt(v, target) {
+        return target >= 1000 ? Math.round(v / 1000) + 'k' : Math.round(v).toString();
+      }
+
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting || seen.has(entry.target)) return;
+          const el     = entry.target;
+          const target = +el.dataset.target;
+          const suffix = el.dataset.suffix || '';
+          seen.add(el);
+
+          const dur   = 1900;
+          const start = performance.now();
+
+          (function step(now) {
+            const t   = Math.min((now - start) / dur, 1);
+            const eased = 1 - Math.pow(1 - t, 3); // cubic ease-out
+            el.textContent = fmt(target * eased, target) + suffix;
+            if (t < 1) requestAnimationFrame(step);
+            else el.textContent = fmt(target, target) + suffix;
+          })(performance.now());
+        });
+      }, { threshold: 0.5 });
+
+      targets.forEach(el => io.observe(el));
+    })();
+
+  </script>
+</body>
+</html>
