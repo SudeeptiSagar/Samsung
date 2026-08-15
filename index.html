@@ -400,27 +400,26 @@
     .nav-logo {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-family: var(--f-display);
-      font-weight: 700;
-      font-size: 1.15rem;
-      letter-spacing: -0.02em;
-      color: var(--text);
+      text-decoration: none;
+      transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out);
     }
 
-    .nav-logo-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--cyan);
-      box-shadow: 0 0 10px var(--cyan);
-      display: inline-block;
-      animation: pulse-dot 2s ease-in-out infinite;
+    .nav-logo:hover {
+      opacity: 0.9;
+      transform: scale(1.02);
     }
 
-    @keyframes pulse-dot {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.4); opacity: 0.6; }
+    .nav-logo-img {
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    @media (max-width: 640px) {
+      .nav-logo-img {
+        height: 32px;
+      }
     }
 
     .nav-links {
@@ -447,7 +446,42 @@
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
+    }
+
+    .nav-secondary-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--f-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 8px 16px;
+      border-radius: var(--r-sm);
+      transition: all 0.18s var(--ease-out);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-secondary-btn:hover {
+      color: var(--cyan);
+      border-color: rgba(79, 216, 232, 0.4);
+      background: rgba(79, 216, 232, 0.08);
+      box-shadow: 0 0 16px rgba(79, 216, 232, 0.2);
+      transform: translateY(-1px);
+    }
+
+    .nav-secondary-btn svg {
+      transition: transform 0.18s ease;
+    }
+
+    .nav-secondary-btn:hover svg {
+      transform: translate(1px, -1px);
     }
 
     .nav-cta-btn {
@@ -462,6 +496,7 @@
       border-radius: var(--r-sm);
       box-shadow: 0 0 20px var(--cyan-glow);
       transition: transform 0.18s var(--ease-out), filter 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out);
+      white-space: nowrap;
     }
 
     .nav-cta-btn:hover {
@@ -2083,9 +2118,8 @@
 
   <!-- NAVIGATION BAR -->
   <nav id="main-nav" role="navigation" aria-label="Main navigation">
-    <a href="#" class="nav-logo" aria-label="SIC × RVCE Home">
-      <span class="nav-logo-dot"></span>
-      <span>SIC &times; RVCE</span>
+    <a href="#" class="nav-logo" aria-label="RV College of Engineering">
+      <img src="assets/rvce-logo.png" alt="RV College of Engineering" class="nav-logo-img" />
     </a>
 
     <ul class="nav-links" role="list">
@@ -2097,6 +2131,14 @@
     </ul>
 
     <div class="nav-actions">
+      <a href="https://rvce.edu.in/" target="_blank" rel="noopener noreferrer" class="nav-secondary-btn" id="nav-rvce-btn" title="RV College of Engineering Official Website">
+        <span>RVCE Official Website</span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+          <polyline points="15 3 21 3 21 9"/>
+          <line x1="10" y1="14" x2="21" y2="3"/>
+        </svg>
+      </a>
       <a href="#apply" class="nav-cta-btn" id="nav-apply-btn">APPLY NOW</a>
     </div>
 
@@ -2113,6 +2155,9 @@
     <a href="#mentors" onclick="closeMobileNav()">MENTORS</a>
     <a href="#journey" onclick="closeMobileNav()">JOURNEY</a>
     <a href="#apply" onclick="closeMobileNav()">APPLY</a>
+    <a href="https://rvce.edu.in/" target="_blank" rel="noopener noreferrer" onclick="closeMobileNav()" style="color:var(--cyan);border-top:1px solid var(--line);margin-top:4px;padding-top:14px;">
+      RVCE OFFICIAL WEBSITE &nearr;
+    </a>
   </nav>
 
   <!-- HERO SECTION (2-Column Layout matching reference design) -->
