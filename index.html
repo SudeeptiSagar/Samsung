@@ -1776,12 +1776,51 @@
       background: rgba(15, 14, 19, 0.95);
     }
 
+    /* ---- Dual-Brand Partnership Lockup ---- */
+    .footer-brand-lockup {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+      padding: 32px clamp(20px, 5vw, 80px);
+      border-bottom: 1px solid var(--line);
+      background: rgba(10, 8, 14, 0.4);
+    }
+
+    .footer-lockup-logo {
+      display: block;
+      object-fit: contain;
+      opacity: 0.92;
+      transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+    }
+
+    .footer-lockup-logo:hover {
+      opacity: 1;
+      transform: scale(1.02);
+    }
+
+    .footer-samsung-logo {
+      height: 28px;
+      width: auto;
+    }
+
+    .footer-lockup-divider {
+      width: 1.5px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .footer-rvce-logo {
+      height: 44px;
+      width: auto;
+    }
+
     /* ---- 4-column grid row ---- */
     .footer-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 0;
-      padding: 52px clamp(20px, 5vw, 80px) 40px;
+      padding: 40px clamp(20px, 5vw, 80px) 36px;
       border-bottom: 1px solid var(--line);
     }
 
@@ -1934,9 +1973,27 @@
     }
 
     @media (max-width: 540px) {
+      .footer-brand-lockup {
+        gap: 20px;
+        padding: 22px 20px;
+      }
+
+      .footer-samsung-logo {
+        height: 22px;
+      }
+
+      .footer-lockup-divider {
+        height: 30px;
+      }
+
+      .footer-rvce-logo {
+        height: 34px;
+      }
+
       .footer-grid {
         grid-template-columns: 1fr;
         gap: 32px 0;
+        padding-top: 28px;
         padding-bottom: 32px;
       }
 
@@ -2663,6 +2720,13 @@
 
   <!-- FOOTER -->
   <footer role="contentinfo">
+
+    <!-- Dual-Brand Partnership Lockup -->
+    <div class="footer-brand-lockup">
+      <img src="assets/samsung-logo.png" alt="Samsung" class="footer-lockup-logo footer-samsung-logo" />
+      <div class="footer-lockup-divider" aria-hidden="true"></div>
+      <img src="assets/rvce-logo.png" alt="RV College of Engineering" class="footer-lockup-logo footer-rvce-logo" />
+    </div>
 
     <!-- 4-column grid -->
     <div class="footer-grid">
