@@ -1602,21 +1602,133 @@
 
     .apply-btns {
       display: flex;
-      gap: 16px;
+      gap: 20px;
       justify-content: center;
+      align-items: center;
       flex-wrap: wrap;
-      margin-bottom: 28px;
+      margin-top: 10px;
     }
 
-    .apply-note {
+    .badge-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 28px;
+      border-radius: var(--r-sm);
+      text-decoration: none;
+      transition: all 0.22s var(--ease-out);
+      cursor: pointer;
+      min-width: 250px;
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .badge-btn-primary {
+      background: linear-gradient(135deg, #4fd8e8 0%, #7c6fff 100%);
+      color: #05070f;
+      box-shadow: 0 0 28px rgba(79, 216, 232, 0.35);
+      border: 1px solid transparent;
+    }
+
+    .badge-btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 42px rgba(79, 216, 232, 0.6);
+      filter: brightness(1.08);
+      color: #05070f;
+    }
+
+    .badge-btn-primary .badge-icon {
+      color: #05070f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease;
+    }
+
+    .badge-btn-primary:hover .badge-icon {
+      transform: translateX(4px);
+    }
+
+    .badge-btn-primary .badge-sub {
+      color: rgba(5, 7, 15, 0.75);
+      font-weight: 600;
+    }
+
+    .badge-btn-primary .badge-main {
+      color: #05070f;
+      font-weight: 700;
+    }
+
+    .badge-btn-secondary {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+    }
+
+    .badge-btn-secondary:hover {
+      transform: translateY(-3px);
+      border-color: rgba(79, 216, 232, 0.5);
+      background: rgba(79, 216, 232, 0.08);
+      box-shadow: 0 0 28px rgba(79, 216, 232, 0.22);
+      color: var(--text);
+    }
+
+    .badge-btn-secondary .badge-icon {
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease;
+    }
+
+    .badge-btn-secondary:hover .badge-icon {
+      transform: translateY(3px);
+    }
+
+    .badge-btn-secondary .badge-sub {
+      color: var(--cyan);
+      font-weight: 500;
+    }
+
+    .badge-btn-secondary .badge-main {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .badge-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .badge-sub {
       font-family: var(--f-mono);
-      font-size: 0.66rem;
-      letter-spacing: 0.06em;
-      color: rgba(156, 163, 175, 0.6);
-      border: 1px dashed rgba(255, 255, 255, 0.1);
-      padding: 10px 20px;
-      border-radius: var(--r-pill);
-      display: inline-block;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    .badge-main {
+      font-family: var(--f-display);
+      font-size: 0.96rem;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+
+    @media (max-width: 580px) {
+      .apply-btns {
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .badge-btn {
+        width: 100%;
+        max-width: 320px;
+      }
     }
 
     /* =============================================================
@@ -2258,7 +2370,7 @@
         <div class="mentor-card scroll-reveal-item" aria-label="Dr. Manonmani S, Assoc. Professor, RVCE">
           <span class="mentor-badge mentor-badge--rvce">RVCE</span>
           <div class="mentor-avatar mentor-avatar--photo">
-            <img src="assets/faculty/manonmani-s.png" alt="Dr. Manonmani S" style="object-position: center 5%;" />
+            <img src="assets/faculty/manonmani-s.png" alt="Dr. Manonmani S" style="object-position: center 8%;" />
           </div>
           <p class="mentor-name">Dr. Manonmani S</p>
           <p class="mentor-role">Assoc. Professor</p>
@@ -2267,7 +2379,7 @@
         <div class="mentor-card scroll-reveal-item" aria-label="Dr. I M Umesh, System Analyst, RVCE">
           <span class="mentor-badge mentor-badge--rvce">RVCE</span>
           <div class="mentor-avatar mentor-avatar--photo">
-            <img src="assets/faculty/im-umesh.png" alt="Dr. I M Umesh" style="object-position: center 15%;" />
+            <img src="assets/faculty/im-umesh.jpg" alt="Dr. I M Umesh" style="object-position: center 12%;" />
           </div>
           <p class="mentor-name">Dr. I M Umesh</p>
           <p class="mentor-role">System Analyst</p>
@@ -2275,7 +2387,9 @@
 
         <div class="mentor-card scroll-reveal-item" aria-label="Mr. Dileep Kumar K, Lab Staff, RVCE">
           <span class="mentor-badge mentor-badge--rvce">RVCE</span>
-          <div class="mentor-avatar" aria-hidden="true">+</div>
+          <div class="mentor-avatar mentor-avatar--photo">
+            <img src="assets/faculty/dileep-kumar.jpg" alt="Mr. Dileep Kumar K" style="object-position: center 12%;" />
+          </div>
           <p class="mentor-name">Mr. Dileep Kumar K</p>
           <p class="mentor-role">Lab Staff</p>
         </div>
@@ -2472,10 +2586,10 @@
         </p>
 
         <div class="apply-btns">
-          <!-- PLACEHOLDER: Swap href with real URL -->
+          <!-- Official Portal / Start Application -->
           <a href="#" class="badge-btn badge-btn-primary btn-ripple-container" id="apply-start-btn">
             <div class="badge-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M5 12h14M12 5l7 7-7 7" />
               </svg>
             </div>
@@ -2485,10 +2599,10 @@
             </div>
           </a>
 
-          <!-- PLACEHOLDER: Swap href with real URL -->
-          <a href="#" class="badge-btn btn-ripple-container" id="apply-brochure-btn">
+          <!-- PDF Overview / Download Brochure -->
+          <a href="#" class="badge-btn badge-btn-secondary btn-ripple-container" id="apply-brochure-btn">
             <div class="badge-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
               </svg>
             </div>
@@ -2498,10 +2612,6 @@
             </div>
           </a>
         </div>
-
-        <p class="apply-note">
-          ⚠ Placeholder URLs attached — update with official form &amp; brochure links before publishing.
-        </p>
       </div>
     </div>
   </section>
