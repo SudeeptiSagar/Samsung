@@ -1274,6 +1274,27 @@
       border-color: rgba(255, 255, 255, 0.45);
     }
 
+    /* Photo-filled avatar: removes dashed placeholder, clips image to circle */
+    .mentor-avatar--photo {
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      overflow: hidden;
+      padding: 0;
+      font-size: 0;
+      color: transparent;
+    }
+
+    .mentor-avatar--photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 50%;
+    }
+
+    .mentor-card:hover .mentor-avatar--photo {
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
     .mentor-name {
       font-style: italic;
       color: var(--muted);
@@ -1605,35 +1626,183 @@
       position: relative;
       z-index: 5;
       border-top: 1px solid var(--line);
-      padding: 48px clamp(20px, 5vw, 80px);
+      background: rgba(15, 14, 19, 0.95);
+    }
+
+    /* ---- 4-column grid row ---- */
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      padding: 52px clamp(20px, 5vw, 80px) 40px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* vertical separator between columns */
+    .footer-col {
+      padding: 0 32px;
+      border-right: 1px solid var(--line);
+    }
+
+    .footer-col:first-child {
+      padding-left: 0;
+    }
+
+    .footer-col:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    /* ---- Column headings ---- */
+    .footer-col-heading {
+      font-family: var(--f-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(99,102,241,0.25);
+    }
+
+    /* ---- Column body text ---- */
+    .footer-col p,
+    .footer-col address {
+      font-style: normal;
+      font-family: var(--f-body);
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    .footer-col a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover {
+      color: var(--fg);
+    }
+
+    /* ---- Contact column internal divider ---- */
+    .footer-contact-divider {
+      width: 100%;
+      height: 1px;
+      background: var(--line);
+      margin: 14px 0;
+    }
+
+    .footer-contact-label {
+      font-family: var(--f-mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    /* ---- Social icons ---- */
+    .footer-social-icons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .footer-social-icons a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      text-decoration: none;
+      transition: border-color 0.25s, color 0.25s, background 0.25s;
+    }
+
+    .footer-social-icons a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(99, 102, 241, 0.08);
+    }
+
+    .footer-social-icons svg {
+      width: 17px;
+      height: 17px;
+      fill: currentColor;
+    }
+
+    /* ---- Bottom bar ---- */
+    .footer-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      padding: 16px clamp(20px, 5vw, 80px);
+      gap: 12px;
       flex-wrap: wrap;
-      gap: 20px;
-      background: rgba(15, 14, 19, 0.9);
     }
 
-    .footer-brand {
-      font-family: var(--f-display);
-      font-weight: 700;
-      font-size: 1.1rem;
-      letter-spacing: -0.02em;
-    }
-
-    .footer-right {
+    .footer-bar-copy {
       font-family: var(--f-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-      text-align: right;
-      line-height: 1.8;
+      font-size: 0.6rem;
+      letter-spacing: 0.08em;
+      color: rgba(156, 163, 175, 0.45);
+      text-transform: uppercase;
     }
 
-    .footer-disclaimer {
-      margin-top: 4px;
-      color: rgba(156, 163, 175, 0.5);
-      font-size: 0.62rem;
+    .footer-bar-tag {
+      font-family: var(--f-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.08em;
+      color: rgba(99, 102, 241, 0.45);
+      text-transform: uppercase;
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width: 860px) {
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 36px 0;
+      }
+
+      /* re-apply vertical separator to first two cols only */
+      .footer-col:nth-child(1),
+      .footer-col:nth-child(3) {
+        padding-left: 0;
+      }
+
+      .footer-col:nth-child(2),
+      .footer-col:nth-child(4) {
+        border-right: none;
+        padding-right: 0;
+      }
+
+      .footer-col:nth-child(3) {
+        border-right: 1px solid var(--line);
+      }
+    }
+
+    @media (max-width: 540px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 32px 0;
+        padding-bottom: 32px;
+      }
+
+      .footer-col {
+        padding: 0;
+        border-right: none;
+      }
+
+      .footer-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
     }
 
     /* =============================================================
@@ -1933,10 +2102,8 @@
               <div class="strip-label">Tracks Offered</div>
             </div>
             <div class="strip-stat scroll-reveal-item">
-              <!-- PLACEHOLDER: Cohort size is RVCE-specific. Add when confirmed. -->
-              <div class="strip-num" style="-webkit-text-fill-color:var(--muted);background:none;">&#8212;</div>
-              <div class="strip-label">Cohort Size<br /><em style="font-style:italic;opacity:.5;font-size:.56rem;">(add
-                  # when confirmed)</em></div>
+              <div class="strip-num">80+</div>
+              <div class="strip-label">Cohort Size (RVCE)</div>
             </div>
             <div class="strip-stat scroll-reveal-item">
               <div class="strip-num">1:8</div>
@@ -2061,46 +2228,56 @@
 
       <div class="mentors-grid scroll-reveal-group">
 
-        <div class="mentor-card scroll-reveal-item" aria-label="Samsung SRI-B mentor slot 1 (template)">
-          <span class="mentor-badge mentor-badge--sri">Samsung &middot; SRI-B</span>
-          <div class="mentor-avatar" aria-hidden="true">+</div>
-          <p class="mentor-name">Add name</p>
-          <p class="mentor-role">Add role &middot; Add designation</p>
+        <div class="mentor-card scroll-reveal-item" aria-label="Dr. Uttara Kumari M, Dean R &amp; D, RVCE">
+          <span class="mentor-badge mentor-badge--rvce">RVCE</span>
+          <div class="mentor-avatar mentor-avatar--photo">
+            <img src="assets/faculty/uttara-kumari.png" alt="Dr. Uttara Kumari M" style="object-position: center 12%;" />
+          </div>
+          <p class="mentor-name">Dr. Uttara Kumari M</p>
+          <p class="mentor-role">Dean R &amp; D</p>
         </div>
 
-        <div class="mentor-card scroll-reveal-item" aria-label="Samsung SRI-B mentor slot 2 (template)">
-          <span class="mentor-badge mentor-badge--sri">Samsung &middot; SRI-B</span>
-          <div class="mentor-avatar" aria-hidden="true">+</div>
-          <p class="mentor-name">Add name</p>
-          <p class="mentor-role">Add role &middot; Add designation</p>
+        <div class="mentor-card scroll-reveal-item" aria-label="Dr. Sreelakshmi K, Dean - Circuit Branches, RVCE">
+          <span class="mentor-badge mentor-badge--rvce">RVCE</span>
+          <div class="mentor-avatar mentor-avatar--photo">
+            <img src="assets/faculty/sreelakshmi-k.png" alt="Dr. Sreelakshmi K" style="object-position: center 10%;" />
+          </div>
+          <p class="mentor-name">Dr. Sreelakshmi K</p>
+          <p class="mentor-role">Dean &ndash; Circuit Branches</p>
         </div>
 
-        <div class="mentor-card scroll-reveal-item" aria-label="Samsung SRI-B mentor slot 3 (template)">
-          <span class="mentor-badge mentor-badge--sri">Samsung &middot; SRI-B</span>
-          <div class="mentor-avatar" aria-hidden="true">+</div>
-          <p class="mentor-name">Add name</p>
-          <p class="mentor-role">Add role &middot; Add designation</p>
+        <div class="mentor-card scroll-reveal-item" aria-label="Prof. Sindhu Rajendran, Asst Professor, RVCE">
+          <span class="mentor-badge mentor-badge--rvce">RVCE</span>
+          <div class="mentor-avatar mentor-avatar--photo">
+            <img src="assets/faculty/sindhu-rajendran.png" alt="Prof. Sindhu Rajendran" style="object-position: center 8%;" />
+          </div>
+          <p class="mentor-name">Prof. Sindhu Rajendran</p>
+          <p class="mentor-role">Asst Professor</p>
         </div>
 
-        <div class="mentor-card scroll-reveal-item" aria-label="RVCE faculty mentor slot 1 (template)">
-          <span class="mentor-badge mentor-badge--rvce">Faculty &middot; RVCE</span>
-          <div class="mentor-avatar" aria-hidden="true">+</div>
-          <p class="mentor-name">Add name</p>
-          <p class="mentor-role">Add role &middot; Add department</p>
+        <div class="mentor-card scroll-reveal-item" aria-label="Dr. Manonmani S, Assoc. Professor, RVCE">
+          <span class="mentor-badge mentor-badge--rvce">RVCE</span>
+          <div class="mentor-avatar mentor-avatar--photo">
+            <img src="assets/faculty/manonmani-s.png" alt="Dr. Manonmani S" style="object-position: center 5%;" />
+          </div>
+          <p class="mentor-name">Dr. Manonmani S</p>
+          <p class="mentor-role">Assoc. Professor</p>
         </div>
 
-        <div class="mentor-card scroll-reveal-item" aria-label="RVCE faculty mentor slot 2 (template)">
-          <span class="mentor-badge mentor-badge--rvce">Faculty &middot; RVCE</span>
-          <div class="mentor-avatar" aria-hidden="true">+</div>
-          <p class="mentor-name">Add name</p>
-          <p class="mentor-role">Add role &middot; Add department</p>
+        <div class="mentor-card scroll-reveal-item" aria-label="Dr. I M Umesh, System Analyst, RVCE">
+          <span class="mentor-badge mentor-badge--rvce">RVCE</span>
+          <div class="mentor-avatar mentor-avatar--photo">
+            <img src="assets/faculty/im-umesh.png" alt="Dr. I M Umesh" style="object-position: center 15%;" />
+          </div>
+          <p class="mentor-name">Dr. I M Umesh</p>
+          <p class="mentor-role">System Analyst</p>
         </div>
 
-        <div class="mentor-card scroll-reveal-item" aria-label="RVCE faculty mentor slot 3 (template)">
-          <span class="mentor-badge mentor-badge--rvce">Faculty &middot; RVCE</span>
+        <div class="mentor-card scroll-reveal-item" aria-label="Mr. Dileep Kumar K, Lab Staff, RVCE">
+          <span class="mentor-badge mentor-badge--rvce">RVCE</span>
           <div class="mentor-avatar" aria-hidden="true">+</div>
-          <p class="mentor-name">Add name</p>
-          <p class="mentor-role">Add role &middot; Add department</p>
+          <p class="mentor-name">Mr. Dileep Kumar K</p>
+          <p class="mentor-role">Lab Staff</p>
         </div>
 
       </div>
@@ -2209,9 +2386,7 @@
           <p class="impact-label">Years of SIC<br />Programme Globally</p>
         </div>
         <div class="impact-cell scroll-reveal-item">
-          <!-- PLACEHOLDER: RVCE cohort count -->
-          <div class="impact-num" style="-webkit-text-fill-color:var(--muted);background:none;font-size:2.2rem;">Add #
-          </div>
+          <div class="impact-num" id="stat-rvce-students" data-target="80" data-suffix="+">0</div>
           <p class="impact-label">Students Enrolled<br />at RVCE (This Cohort)</p>
         </div>
       </div>
@@ -2333,19 +2508,77 @@
 
   <!-- FOOTER -->
   <footer role="contentinfo">
-    <div class="footer-brand">
-      <div>SIC &times; RVCE</div>
-      <button onclick="window.replayIntro()" class="replay-intro-pill" title="Replay Opening Intro">
-        ↻ Replay Intro
-      </button>
-    </div>
-    <div class="footer-right">
-      <div>&copy; 2026 Samsung Innovation Campus at RV College of Engineering</div>
-      <div class="footer-disclaimer">
-        Concept site &mdash; not an official Samsung or RVCE publication.<br />
-        Samsung R&amp;D Institute Bangalore &middot; RV College of Engineering, Bengaluru
+
+    <!-- 4-column grid -->
+    <div class="footer-grid">
+
+      <!-- COL 1: Address -->
+      <div class="footer-col">
+        <div class="footer-col-heading">Address:</div>
+        <address>
+          RV College of Engineering<br />
+          RV Vidyanikethan Post,<br />
+          Mysuru Road,<br />
+          Bengaluru &ndash; 560 059
+        </address>
       </div>
+
+      <!-- COL 2: Principal's Office -->
+      <div class="footer-col">
+        <div class="footer-col-heading">Principal's Office</div>
+        <p>
+          Dr. K.N. Subramanya<br />
+          Principal<br />
+          RV College of Engineering
+        </p>
+      </div>
+
+      <!-- COL 3: Contact -->
+      <div class="footer-col">
+        <div class="footer-col-heading">Contact</div>
+        <div class="footer-contact-label">Phone no:</div>
+        <p>+91-080-68188112 / 8111</p>
+        <div class="footer-contact-divider"></div>
+        <div class="footer-contact-label">Email</div>
+        <p><a href="mailto:principal@rvce.edu.in">principal@rvce.edu.in</a></p>
+      </div>
+
+      <!-- COL 4: Follow Us -->
+      <div class="footer-col">
+        <div class="footer-col-heading">Follow Us</div>
+        <div class="footer-social-icons">
+
+          <!-- Facebook -->
+          <a href="https://www.facebook.com/RVCEngineering/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987H7.898V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+          </a>
+
+          <!-- Instagram -->
+          <a href="https://www.instagram.com/rvcollegeofengineering" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+
+          <!-- LinkedIn -->
+          <a href="https://www.linkedin.com/school/rvcengineering/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+
+          <!-- X / Twitter -->
+          <a href="https://x.com/rvce_official" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.73-8.835L1.254 2.25H8.08l4.261 5.638 5.903-5.638zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+
+        </div>
+      </div>
+
+    </div><!-- /.footer-grid -->
+
+    <!-- Bottom bar -->
+    <div class="footer-bar">
+      <span class="footer-bar-copy">&copy; 2026 RVCE &nbsp;//&nbsp; All Rights Reserved</span>
+      <span class="footer-bar-tag">&gt;_ Built by RVCE</span>
     </div>
+
   </footer>
 
   <!-- JAVASCRIPT -->
