@@ -437,10 +437,29 @@
       color: var(--muted);
       transition: color 0.2s var(--ease-out);
       padding: 4px 0;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 1.5px;
+      background: linear-gradient(90deg, var(--cyan), var(--purple));
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.32s var(--ease-out);
     }
 
     .nav-links a:hover {
       color: var(--cyan);
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
     }
 
     .nav-actions {
@@ -674,6 +693,35 @@
         transform: scale(5);
         opacity: 0;
       }
+    }
+
+    /* Sheen sweep across primary CTAs on hover */
+    .btn-sheen {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-sheen::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -80%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.45) 50%, transparent 100%);
+      transform: skewX(-20deg);
+      transition: left 0.6s var(--ease-out);
+      pointer-events: none;
+    }
+
+    .btn-sheen:hover::before {
+      left: 130%;
+    }
+
+    /* Magnetic button glide */
+    .btn-magnetic {
+      transition: transform 0.25s var(--ease-out);
+      will-change: transform;
     }
 
     /* =============================================================
@@ -961,32 +1009,40 @@
       }
     }
 
+    .marquee-strip:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
     /* =============================================================
        11. SCROLL-REVEAL SYSTEM (IntersectionObserver Stagger)
     ============================================================= */
     .scroll-reveal {
       opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out);
-      will-change: opacity, transform;
+      transform: translateY(28px) scale(0.985);
+      filter: blur(6px);
+      transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out), filter 0.7s var(--ease-out);
+      will-change: opacity, transform, filter;
     }
 
     .scroll-reveal.is-revealed {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
+      filter: blur(0);
     }
 
     .scroll-reveal-group .scroll-reveal-item {
       opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
-      transition-delay: calc(var(--stagger-idx, 0) * 80ms);
-      will-change: opacity, transform;
+      transform: translateY(28px) scale(0.985);
+      filter: blur(6px);
+      transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out), filter 0.65s var(--ease-out);
+      transition-delay: calc(var(--stagger-idx, 0) * 90ms);
+      will-change: opacity, transform, filter;
     }
 
     .scroll-reveal-group.is-revealed .scroll-reveal-item {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
+      filter: blur(0);
     }
 
     /* =============================================================
@@ -1173,6 +1229,38 @@
       opacity: 1;
     }
 
+    /* Mouse-tracking spotlight wash inside cards */
+    .card-spotlight {
+      position: relative;
+    }
+
+    .card-spotlight::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%),
+          rgba(124, 111, 255, 0.10) 0%,
+          rgba(79, 216, 232, 0.05) 40%,
+          transparent 70%);
+      opacity: 0;
+      transition: opacity 0.35s var(--ease-out);
+      pointer-events: none;
+    }
+
+    .card-spotlight:hover::after {
+      opacity: 1;
+    }
+
+    .track-icon {
+      transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+    }
+
+    .track-card:hover .track-icon {
+      transform: translateY(-4px) scale(1.06);
+      box-shadow: 0 10px 24px rgba(217, 70, 239, 0.18);
+    }
+
     .track-index {
       font-family: var(--f-mono);
       font-size: 0.68rem;
@@ -1236,111 +1324,357 @@
     }
 
     /* =============================================================
-       14. MENTORS SECTION
+       14. TEAM ROSTER SECTION
     ============================================================= */
     #mentors {
       padding: 130px 0;
-    }
-
-    .mentors-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      margin-top: 56px;
-    }
-
-    .mentor-card {
-      background: rgba(22, 20, 27, 0.6);
-      border: 1px solid var(--glass-border);
-      border-radius: var(--r-lg);
-      padding: 38px 24px;
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      transition: transform 0.22s var(--ease-out), border-color 0.22s var(--ease-out);
-    }
-
-    .mentor-card:hover {
-      border-color: rgba(255, 255, 255, 0.2);
-      transform: translateY(-4px);
-    }
-
-    .mentor-badge {
-      font-family: var(--f-mono);
-      font-size: 0.62rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      padding: 4px 12px;
-      border-radius: var(--r-pill);
-      margin-bottom: 4px;
-    }
-
-    .mentor-badge--sri {
-      color: var(--magenta);
-      border: 1px solid rgba(217, 70, 239, 0.3);
-      background: rgba(217, 70, 239, 0.08);
-    }
-
-    .mentor-badge--rvce {
-      color: var(--amber);
-      border: 1px solid rgba(245, 158, 11, 0.3);
-      background: rgba(245, 158, 11, 0.08);
-    }
-
-    .mentor-avatar {
-      width: 86px;
-      height: 86px;
-      border-radius: 50%;
-      border: 1.5px dashed rgba(255, 255, 255, 0.22);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.6rem;
-      color: var(--muted);
-      margin: 6px 0;
-      transition: border-color 0.3s;
-    }
-
-    .mentor-card:hover .mentor-avatar {
-      border-color: rgba(255, 255, 255, 0.45);
-    }
-
-    /* Photo-filled avatar: removes dashed placeholder, clips image to circle */
-    .mentor-avatar--photo {
-      border: 2px solid rgba(255, 255, 255, 0.18);
+      position: relative;
       overflow: hidden;
-      padding: 0;
-      font-size: 0;
-      color: transparent;
     }
 
-    .mentor-avatar--photo img {
+    #mentors .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ---- Animated section backdrop ---- */
+    .team-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    /* Drifting dot lattice, faded at the edges */
+    .team-bg-grid {
+      position: absolute;
+      inset: -60px;
+      background-image: radial-gradient(circle, rgba(124, 111, 255, 0.28) 1px, transparent 1px);
+      background-size: 36px 36px;
+      -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 50%, #000 25%, transparent 78%);
+      mask-image: radial-gradient(ellipse 75% 65% at 50% 50%, #000 25%, transparent 78%);
+      opacity: 0.55;
+      animation: team-grid-drift 24s linear infinite;
+    }
+
+    @keyframes team-grid-drift {
+      from {
+        background-position: 0 0;
+      }
+
+      to {
+        background-position: 36px 36px;
+      }
+    }
+
+    /* Soft drifting colour orbs */
+    .team-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      mix-blend-mode: screen;
+      will-change: transform;
+    }
+
+    .team-orb--cyan {
+      width: 440px;
+      height: 440px;
+      background: radial-gradient(circle, rgba(79, 216, 232, 0.30) 0%, transparent 70%);
+      top: -110px;
+      left: -80px;
+      animation: team-orb-a 22s ease-in-out infinite alternate;
+    }
+
+    .team-orb--magenta {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(217, 70, 239, 0.24) 0%, transparent 70%);
+      bottom: -170px;
+      right: -100px;
+      animation: team-orb-b 28s ease-in-out infinite alternate;
+    }
+
+    @keyframes team-orb-a {
+      from {
+        transform: translate(0, 0) scale(1);
+      }
+
+      to {
+        transform: translate(90px, 70px) scale(1.15);
+      }
+    }
+
+    @keyframes team-orb-b {
+      from {
+        transform: translate(0, 0) scale(1);
+      }
+
+      to {
+        transform: translate(-110px, -60px) scale(1.12);
+      }
+    }
+
+    /* Slow light beam sweeping across the roster */
+    .team-beam {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 200px;
+      background: linear-gradient(90deg, transparent 0%, rgba(124, 111, 255, 0.12) 50%, transparent 100%);
+      filter: blur(14px);
+      animation: team-beam-sweep 13s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    @keyframes team-beam-sweep {
+
+      0%,
+      100% {
+        transform: translateX(-30vw);
+      }
+
+      50% {
+        transform: translateX(105vw);
+      }
+    }
+
+    /* Roster list container */
+    .roster-list {
+      margin-top: 56px;
+      border-top: 1px solid var(--line);
+    }
+
+    /* Each roster row */
+    .roster-row {
+      display: grid;
+      grid-template-columns: 56px 1fr auto;
+      align-items: center;
+      gap: 0 32px;
+      padding: 26px 0;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+      cursor: default;
+      transition: background 0.3s var(--ease-out);
+    }
+
+    /* Hover fill sweep */
+    .roster-row::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(124, 111, 255, 0.06) 0%, rgba(79, 216, 232, 0.04) 100%);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.45s var(--ease-out);
+      pointer-events: none;
+    }
+
+    .roster-row:hover::before {
+      transform: scaleX(1);
+    }
+
+    /* Left: index number */
+    .roster-idx {
+      font-family: var(--f-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      color: rgba(141, 147, 189, 0.4);
+      text-align: right;
+      padding-right: 12px;
+      border-right: 1px solid var(--line);
+      align-self: stretch;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      transition: color 0.3s;
+      user-select: none;
+    }
+
+    .roster-row:hover .roster-idx {
+      color: var(--cyan);
+    }
+
+    /* Centre: identity block */
+    .roster-identity {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    /* Photo — always present, muted at rest, lights up on hover */
+    .roster-photo {
+      position: relative;
+      flex-shrink: 0;
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      transform: scale(0.94);
+      transition: transform 0.4s var(--ease-out);
+      will-change: transform;
+    }
+
+    .roster-row:hover .roster-photo {
+      transform: scale(1);
+    }
+
+    /* Rotating conic ring behind the photo */
+    .roster-photo::before {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg,
+          var(--cyan) 0%,
+          var(--purple) 30%,
+          var(--magenta) 60%,
+          var(--cyan) 100%);
+      opacity: 0;
+      transition: opacity 0.4s var(--ease-out);
+      animation: ring-spin 4.5s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .roster-row:hover .roster-photo::before {
+      opacity: 1;
+      animation-play-state: running;
+    }
+
+    @keyframes ring-spin {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .roster-photo img {
+      position: relative;
+      z-index: 1;
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
       border-radius: 50%;
+      border: 1.5px solid var(--glass-border);
+      filter: grayscale(1) brightness(0.78) contrast(1.05);
+      transition: filter 0.45s var(--ease-out), border-color 0.4s var(--ease-out);
     }
 
-    .mentor-card:hover .mentor-avatar--photo {
-      border-color: rgba(255, 255, 255, 0.45);
+    .roster-row:hover .roster-photo img {
+      filter: grayscale(0) brightness(1) contrast(1);
+      border-color: rgba(5, 7, 15, 0.9);
     }
 
-    .mentor-name {
-      font-style: italic;
-      color: var(--muted);
-      font-size: 0.88rem;
+    .roster-names {
+      min-width: 0;
     }
 
-    .mentor-role {
+    .roster-name {
+      font-family: var(--f-display);
+      font-weight: 700;
+      font-size: clamp(1.1rem, 2.2vw, 1.55rem);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--text);
+      transition: color 0.3s;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .roster-row:hover .roster-name {
+      color: #fff;
+    }
+
+    .roster-role {
       font-family: var(--f-mono);
       font-size: 0.68rem;
-      color: rgba(156, 163, 175, 0.6);
-      letter-spacing: 0.03em;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-top: 4px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .roster-row:hover .roster-role {
+      color: rgba(141, 147, 189, 0.9);
+    }
+
+    /* Right: org badge */
+    .roster-badge {
+      font-family: var(--f-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: var(--r-pill);
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .roster-badge--rvce {
+      color: var(--amber);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      background: rgba(245, 158, 11, 0.07);
+    }
+
+    .roster-badge--sri {
+      color: var(--magenta);
+      border: 1px solid rgba(217, 70, 239, 0.3);
+      background: rgba(217, 70, 239, 0.07);
+    }
+
+    /* Accent line on hover (left edge) */
+    .roster-row::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--cyan), var(--purple));
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 0.4s var(--ease-out);
+    }
+
+    .roster-row:hover::after {
+      transform: scaleY(1);
+    }
+
+    @media (max-width: 640px) {
+      .roster-row {
+        grid-template-columns: 40px 1fr;
+        gap: 0 16px;
+      }
+
+      .roster-badge {
+        display: none;
+      }
+
+      .roster-name {
+        font-size: 1rem;
+      }
+
+      .roster-identity {
+        gap: 14px;
+      }
+
+      .roster-photo {
+        width: 58px;
+        height: 58px;
+      }
+
+      /* Touch devices have no hover — show photos in full colour */
+      .roster-photo img {
+        filter: none;
+      }
     }
 
     /* =============================================================
@@ -1416,6 +1750,30 @@
       border-color: var(--magenta);
       background: rgba(217, 70, 239, 0.15);
       box-shadow: 0 0 16px rgba(217, 70, 239, 0.4);
+    }
+
+    /* Expanding pulse ring on the active timeline dot */
+    .tl-item.active .tl-dot::after {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(217, 70, 239, 0.55);
+      animation: tl-pulse 2.4s var(--ease-out) infinite;
+      pointer-events: none;
+    }
+
+    @keyframes tl-pulse {
+      0% {
+        transform: scale(1);
+        opacity: 0.8;
+      }
+
+      70%,
+      100% {
+        transform: scale(1.9);
+        opacity: 0;
+      }
     }
 
     .tl-dot-core {
@@ -1497,6 +1855,25 @@
       background-clip: text;
       -webkit-text-fill-color: transparent;
       margin-bottom: 14px;
+    }
+
+    /* Settle pop once a count-up finishes */
+    .impact-num.count-done {
+      animation: num-pop 0.45s var(--ease-out);
+    }
+
+    @keyframes num-pop {
+      0% {
+        transform: scale(1);
+      }
+
+      40% {
+        transform: scale(1.08);
+      }
+
+      100% {
+        transform: scale(1);
+      }
     }
 
     .impact-label {
@@ -2020,11 +2397,40 @@
       .hero-preview-card,
       .scroll-reveal,
       .scroll-reveal-item,
-      .hero-load-item {
+      .hero-load-item,
+      .impact-num.count-done,
+      .cyber-ring {
         animation: none !important;
         transition: none !important;
         opacity: 1 !important;
         transform: none !important;
+      }
+
+      .scroll-reveal,
+      .scroll-reveal-item {
+        filter: none !important;
+      }
+
+      .btn-sheen::before,
+      .card-spotlight::after,
+      .tl-item.active .tl-dot::after,
+      .team-beam {
+        display: none !important;
+      }
+
+      .team-bg-grid,
+      .team-orb,
+      .roster-photo,
+      .roster-photo::before,
+      .roster-photo img {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+      }
+
+      /* Reduced motion still gets the photos, just without the reveal */
+      .roster-photo img {
+        filter: none !important;
       }
 
       html {
@@ -2051,9 +2457,7 @@
         margin: 0 auto;
       }
 
-      .mentors-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+      /* roster is already responsive — nothing to override here */
 
       .impact-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -2079,9 +2483,7 @@
     }
 
     @media (max-width: 640px) {
-      .mentors-grid {
-        grid-template-columns: 1fr;
-      }
+      /* roster responsive handled in roster CSS block */
 
       .stat-strip {
         grid-template-columns: 1fr;
@@ -2196,7 +2598,7 @@
           <line x1="10" y1="14" x2="21" y2="3"/>
         </svg>
       </a>
-      <a href="#apply" class="nav-cta-btn" id="nav-apply-btn">APPLY NOW</a>
+      <a href="#apply" class="nav-cta-btn btn-sheen" id="nav-apply-btn">APPLY NOW</a>
     </div>
 
     <button class="hamburger" id="hamburger" aria-label="Open navigation menu" aria-expanded="false"
@@ -2238,10 +2640,10 @@
         </p>
 
         <div class="hero-ctas-row hero-staged-item">
-          <a href="#apply" class="hero-btn-primary btn-ripple-container" id="hero-apply-btn">
+          <a href="#apply" class="hero-btn-primary btn-ripple-container btn-sheen btn-magnetic" id="hero-apply-btn">
             APPLY NOW <span class="btn-arrow">&nearr;</span>
           </a>
-          <a href="#tracks" class="hero-btn-secondary btn-ripple-container" id="hero-tracks-btn">
+          <a href="#tracks" class="hero-btn-secondary btn-ripple-container btn-magnetic" id="hero-tracks-btn">
             VIEW TRACKS <span class="btn-arrow">&rarr;</span>
           </a>
         </div>
@@ -2327,7 +2729,7 @@
         </div>
 
         <div>
-          <div class="spec-card">
+          <div class="spec-card card-spotlight">
             <p class="spec-card-head">Programme Specification</p>
             <div class="spec-row">
               <span class="spec-key">Delivered by</span>
@@ -2372,7 +2774,7 @@
 
       <div class="tracks-grid scroll-reveal-group">
 
-        <article class="track-card scroll-reveal-item" id="track-01" tabindex="0"
+        <article class="track-card card-spotlight scroll-reveal-item" id="track-01" tabindex="0"
           aria-label="Track 01: Coding and Programming">
           <div class="track-index">Track 01</div>
           <div class="track-icon" aria-hidden="true">⌨</div>
@@ -2390,7 +2792,7 @@
           </div>
         </article>
 
-        <article class="track-card scroll-reveal-item" id="track-02" tabindex="0"
+        <article class="track-card card-spotlight scroll-reveal-item" id="track-02" tabindex="0"
           aria-label="Track 02: Artificial Intelligence">
           <div class="track-index">Track 02</div>
           <div class="track-icon" aria-hidden="true">🧠</div>
@@ -2408,7 +2810,7 @@
           </div>
         </article>
 
-        <article class="track-card scroll-reveal-item" id="track-03" tabindex="0"
+        <article class="track-card card-spotlight scroll-reveal-item" id="track-03" tabindex="0"
           aria-label="Track 03: Internet of Things">
           <div class="track-index">Track 03</div>
           <div class="track-icon" aria-hidden="true">📡</div>
@@ -2432,68 +2834,107 @@
 
   <div class="divider"></div>
 
-  <!-- MENTORS SECTION -->
+  <!-- TEAM SECTION -->
   <section id="mentors" aria-labelledby="mentors-h">
+
+    <!-- Animated backdrop -->
+    <div class="team-bg" aria-hidden="true">
+      <div class="team-bg-grid"></div>
+      <div class="team-orb team-orb--cyan"></div>
+      <div class="team-orb team-orb--magenta"></div>
+      <div class="team-beam"></div>
+    </div>
+
     <div class="container">
-      <div class="section-header scroll-reveal" style="text-align: center;">
-        <div class="eyebrow-pill">Guided by experts</div>
-        <h2 id="mentors-h" class="section-title">The Mentor Network</h2>
+      <div class="section-header scroll-reveal">
+        <div class="eyebrow-pill">The people behind it</div>
+        <h2 id="mentors-h" class="section-title">THE TEAM</h2>
       </div>
 
-      <div class="mentors-grid scroll-reveal-group">
+      <div class="roster-list scroll-reveal-group" role="list">
 
-        <div class="mentor-card scroll-reveal-item" aria-label="Dr. Uttara Kumari M, Dean R &amp; D, RVCE">
-          <span class="mentor-badge mentor-badge--rvce">RVCE</span>
-          <div class="mentor-avatar mentor-avatar--photo">
-            <img src="assets/faculty/uttara-kumari.png" alt="Dr. Uttara Kumari M" style="object-position: center 12%;" />
+        <div class="roster-row scroll-reveal-item" role="listitem">
+          <span class="roster-idx" aria-hidden="true">01</span>
+          <div class="roster-identity">
+            <div class="roster-photo" aria-hidden="true">
+              <img src="assets/faculty/uttara-kumari.png" alt="" style="object-position: center 12%;" />
+            </div>
+            <div class="roster-names">
+              <div class="roster-name">Dr. Uttara Kumari M</div>
+              <div class="roster-role">Dean &mdash; R &amp; D</div>
+            </div>
           </div>
-          <p class="mentor-name">Dr. Uttara Kumari M</p>
-          <p class="mentor-role">Dean R &amp; D</p>
+          <span class="roster-badge roster-badge--rvce">RVCE</span>
         </div>
 
-        <div class="mentor-card scroll-reveal-item" aria-label="Dr. Sreelakshmi K, Dean - Circuit Branches, RVCE">
-          <span class="mentor-badge mentor-badge--rvce">RVCE</span>
-          <div class="mentor-avatar mentor-avatar--photo">
-            <img src="assets/faculty/sreelakshmi-k.png" alt="Dr. Sreelakshmi K" style="object-position: center 10%;" />
+        <div class="roster-row scroll-reveal-item" role="listitem">
+          <span class="roster-idx" aria-hidden="true">02</span>
+          <div class="roster-identity">
+            <div class="roster-photo" aria-hidden="true">
+              <img src="assets/faculty/sreelakshmi-k.png" alt="" style="object-position: center 10%;" />
+            </div>
+            <div class="roster-names">
+              <div class="roster-name">Dr. Sreelakshmi K</div>
+              <div class="roster-role">Dean &mdash; Circuit Branches</div>
+            </div>
           </div>
-          <p class="mentor-name">Dr. Sreelakshmi K</p>
-          <p class="mentor-role">Dean &ndash; Circuit Branches</p>
+          <span class="roster-badge roster-badge--rvce">RVCE</span>
         </div>
 
-        <div class="mentor-card scroll-reveal-item" aria-label="Prof. Sindhu Rajendran, Asst Professor, RVCE">
-          <span class="mentor-badge mentor-badge--rvce">RVCE</span>
-          <div class="mentor-avatar mentor-avatar--photo">
-            <img src="assets/faculty/sindhu-rajendran.png" alt="Prof. Sindhu Rajendran" style="object-position: center 8%;" />
+        <div class="roster-row scroll-reveal-item" role="listitem">
+          <span class="roster-idx" aria-hidden="true">03</span>
+          <div class="roster-identity">
+            <div class="roster-photo" aria-hidden="true">
+              <img src="assets/faculty/sindhu-rajendran.png" alt="" style="object-position: center 8%;" />
+            </div>
+            <div class="roster-names">
+              <div class="roster-name">Prof. Sindhu Rajendran</div>
+              <div class="roster-role">Asst Professor</div>
+            </div>
           </div>
-          <p class="mentor-name">Prof. Sindhu Rajendran</p>
-          <p class="mentor-role">Asst Professor</p>
+          <span class="roster-badge roster-badge--rvce">RVCE</span>
         </div>
 
-        <div class="mentor-card scroll-reveal-item" aria-label="Dr. Manonmani S, Assoc. Professor, RVCE">
-          <span class="mentor-badge mentor-badge--rvce">RVCE</span>
-          <div class="mentor-avatar mentor-avatar--photo">
-            <img src="assets/faculty/manonmani-s.png" alt="Dr. Manonmani S" style="object-position: center 8%;" />
+        <div class="roster-row scroll-reveal-item" role="listitem">
+          <span class="roster-idx" aria-hidden="true">04</span>
+          <div class="roster-identity">
+            <div class="roster-photo" aria-hidden="true">
+              <img src="assets/faculty/manonmani-s.png" alt="" style="object-position: center 8%;" />
+            </div>
+            <div class="roster-names">
+              <div class="roster-name">Dr. Manonmani S</div>
+              <div class="roster-role">Assoc. Professor</div>
+            </div>
           </div>
-          <p class="mentor-name">Dr. Manonmani S</p>
-          <p class="mentor-role">Assoc. Professor</p>
+          <span class="roster-badge roster-badge--rvce">RVCE</span>
         </div>
 
-        <div class="mentor-card scroll-reveal-item" aria-label="Dr. I M Umesh, System Analyst, RVCE">
-          <span class="mentor-badge mentor-badge--rvce">RVCE</span>
-          <div class="mentor-avatar mentor-avatar--photo">
-            <img src="assets/faculty/im-umesh.jpg" alt="Dr. I M Umesh" style="object-position: center 12%;" />
+        <div class="roster-row scroll-reveal-item" role="listitem">
+          <span class="roster-idx" aria-hidden="true">05</span>
+          <div class="roster-identity">
+            <div class="roster-photo" aria-hidden="true">
+              <img src="assets/faculty/im-umesh.jpg" alt="" style="object-position: center 12%;" />
+            </div>
+            <div class="roster-names">
+              <div class="roster-name">Dr. I M Umesh</div>
+              <div class="roster-role">System Analyst</div>
+            </div>
           </div>
-          <p class="mentor-name">Dr. I M Umesh</p>
-          <p class="mentor-role">System Analyst</p>
+          <span class="roster-badge roster-badge--rvce">RVCE</span>
         </div>
 
-        <div class="mentor-card scroll-reveal-item" aria-label="Mr. Dileep Kumar K, Lab Staff, RVCE">
-          <span class="mentor-badge mentor-badge--rvce">RVCE</span>
-          <div class="mentor-avatar mentor-avatar--photo">
-            <img src="assets/faculty/dileep-kumar.jpg" alt="Mr. Dileep Kumar K" style="object-position: center 12%;" />
+        <div class="roster-row scroll-reveal-item" role="listitem">
+          <span class="roster-idx" aria-hidden="true">06</span>
+          <div class="roster-identity">
+            <div class="roster-photo" aria-hidden="true">
+              <img src="assets/faculty/dileep-kumar.jpg" alt="" style="object-position: center 12%;" />
+            </div>
+            <div class="roster-names">
+              <div class="roster-name">Mr. Dileep Kumar K</div>
+              <div class="roster-role">Lab Staff</div>
+            </div>
           </div>
-          <p class="mentor-name">Mr. Dileep Kumar K</p>
-          <p class="mentor-role">Lab Staff</p>
+          <span class="roster-badge roster-badge--rvce">RVCE</span>
         </div>
 
       </div>
@@ -2689,7 +3130,7 @@
 
         <div class="apply-btns">
           <!-- Official Portal / Start Application -->
-          <a href="#" class="badge-btn badge-btn-primary btn-ripple-container" id="apply-start-btn">
+          <a href="#" class="badge-btn badge-btn-primary btn-ripple-container btn-sheen" id="apply-start-btn">
             <div class="badge-icon">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M5 12h14M12 5l7 7-7 7" />
@@ -3358,13 +3799,42 @@
             const eased = 1 - Math.pow(1 - t, 3);
             el.textContent = fmt(target * eased, target) + suffix;
             if (t < 1) requestAnimationFrame(step);
-            else el.textContent = fmt(target, target) + suffix;
+            else {
+              el.textContent = fmt(target, target) + suffix;
+              el.classList.add('count-done');
+            }
           })(performance.now());
         });
       }, { threshold: 0.5 });
 
       targets.forEach(el => io.observe(el));
     })();
+
+    /* Card Spotlight — track cursor position as CSS vars */
+    if (!prefersReduced && isFinePointer) {
+      document.querySelectorAll('.card-spotlight').forEach(card => {
+        card.addEventListener('mousemove', e => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+          card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+        }, { passive: true });
+      });
+    }
+
+    /* Magnetic Buttons — subtle pull toward the cursor */
+    if (!prefersReduced && isFinePointer) {
+      document.querySelectorAll('.btn-magnetic').forEach(btn => {
+        btn.addEventListener('mousemove', e => {
+          const r = btn.getBoundingClientRect();
+          const x = (e.clientX - r.left - r.width / 2) * 0.18;
+          const y = (e.clientY - r.top - r.height / 2) * 0.28;
+          btn.style.transform = `translate(${x.toFixed(1)}px, ${(y - 2).toFixed(1)}px)`;
+        }, { passive: true });
+        btn.addEventListener('mouseleave', () => {
+          btn.style.transform = '';
+        });
+      });
+    }
   </script>
 </body>
 
