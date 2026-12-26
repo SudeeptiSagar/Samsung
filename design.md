@@ -45,7 +45,7 @@ Single-page marketing and informational website for **Samsung Innovation Campus 
 
 Each track owns one colour everywhere it appears: **Coding = cyan, AI = violet, IoT = amber**.
 
-1. **Particle stage (hero)**: one pool of particles morphs between the wordmark, a chip, `</>`, a neural net and a broadcast signal. It reacts to the cursor, sends a shockwave on click, and comes apart as the hero scrolls away.
+1. **Particle stage (hero)**: one pool of particles morphs between the wordmark, a chip, `</>`, a neural net and a broadcast signal. It parts around the cursor, sends a shockwave on click, and comes apart as the hero scrolls away.
 2. **Opening title**: particles spell SIC × RVCE once per session. Any click, key or scroll skips it. Replay with `?intro=true`.
 3. **Marquee**: speeds up with scroll velocity.
 4. **About**: prose lights up at reading height; the spec card's frame is traced and its values decode.
@@ -54,7 +54,12 @@ Each track owns one colour everywhere it appears: **Coding = cyan, AI = violet, 
 7. **Journey trace**: a PCB trace routed between the five steps, drawn by scroll with a signal travelling along it.
 8. **Impact dot field**: ripples outward on entry, hover and click behind the count-up numbers.
 9. **Apply panel**: circuit traces converge on the panel and feed pulses into it.
-10. **Ambient layers**: aurora gradients, circuit SVG, cursor glow, scroll progress bar.
+10. **Back to top**: appears after the hero; its border fills with reading progress.
+11. **Small details**: headings rise from a mask, button labels roll on hover, FAQ rules draw in, and the centred footer logos part from the divider.
+12. **Living background**: drifting aurora colour, signals running the circuit traces, cursor glow, and a particle web in the hero.
+13. **Extra motion**: section traces, decoding labels, leaning portraits, hero lines that part on scroll, footer columns.
+
+**Kept out on purpose**: gradient text and neon shadows on interface elements.
 
 ---
 
