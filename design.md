@@ -5,12 +5,13 @@ Single-page marketing and informational website for **Samsung Innovation Campus 
 ---
 
 ## 1. Technical Stack & Constraints
-- **Core Technology**: Pure HTML5 / CSS3 / Vanilla JavaScript. Single-file architecture, no build tools, no external JS frameworks.
+- **Core Technology**: Pure HTML5 / CSS3 / Vanilla JavaScript. One `index.html`, no build tools, no JS frameworks.
+- **Motion**: [anime.js](https://animejs.com) v5.1.0 (MIT), vendored at `assets/vendor/` so the page works offline.
 - **Typography**: Google Fonts loaded via CDN:
   - Display / Headlines: `Space Grotesk` (weights: 600, 700)
   - Body Copy: `IBM Plex Sans` (weights: 400, 500)
-  - Eyebrows, Labels, Data, Index Numbers: `IBM Plex Mono` (weights: 400, 500)
-- **Canvas API**: Pure 2D Canvas API for hero constellation animation (zero external libraries).
+  - Topic tags: `IBM Plex Mono` (weights: 400, 500)
+- **Canvas API**: 2D canvas for the hero particle stage; anime.js drives its state.
 - **Responsive Layout**: Fully responsive down to ~375px mobile viewports.
 - **Accessibility & Motion Preferences**:
   - Full support for `prefers-reduced-motion: reduce`. Disables/freezes decorative animations (canvas motion, aurora blob movement, marquee scrolling, cursor glow, 3D card tilt, magnetic button translation).
@@ -40,20 +41,20 @@ Single-page marketing and informational website for **Samsung Innovation Campus 
 
 ---
 
-## 3. Signature Visual Elements (12 Key Features)
+## 3. Signature Visual Elements
 
-1. **Aurora Background**: 3 large blurred radial-gradient blobs (cyan, violet, indigo) placed at off-screen edges with `mix-blend-mode: screen`. Drifting and scaling via CSS keyframe loops (20–30s staggered delays) at low opacity (~0.3).
-2. **Circuit Trace SVG Layer**: Fixed full-page SVG background layer with orthogonal tech trace paths and glowing dots animating continuously via SVG `<animateMotion>`.
-3. **Hero Constellation Canvas**: Interactive `<canvas>` rendering ~40 drifting nodes connected by faint cyan lines when close, and drawing violet lines to the mouse cursor when hovering over/near the canvas. Framed by two counter-rotating dashed concentric rings.
-4. **Desktop Cursor Glow**: Smooth mouse-following radial gradient light circle (`cyan → violet`) using lerp position easing (hidden on touch devices).
-5. **Gradient Shimmer Text**: Hero headlines and primary section titles styled with `background-clip: text` shifting gradients (`white → cyan → violet`).
-6. **Glassmorphism Panels**: Cards, sticky navigation bar, marquee strip, and spec panels with `backdrop-filter: blur(12px)` and thin `--glass-border`.
-7. **3D Tilt Track Cards**: Mouse-movement perspective transformation (`rotateX`, `rotateY`, `translateZ`) on Track cards, resetting smoothly on mouseleave.
-8. **Magnetic Buttons & Click Ripple**: Buttons subtly shift towards cursor position on hover; clicking triggers an expanding translucent ripple element.
-9. **Horizontal Marquee Ticker**: Endless smooth scrolling marquee banner displaying program tags between Hero and About sections.
-10. **Journey Timeline Scroll-Fill**: Vertical timeline spine line height dynamically animates based on scroll position, lighting up step nodes via `IntersectionObserver`.
-11. **Scroll Progress Bar**: Fixed top 3px scroll indicator bar with gradient fill (`cyan → violet → amber`).
-12. **Animated Count-up Stats**: Numbers in the Impact section perform a smooth cubic ease-out counting animation when scrolled into view.
+Each track owns one colour everywhere it appears: **Coding = cyan, AI = violet, IoT = amber**.
+
+1. **Particle stage (hero)**: one pool of particles morphs between the wordmark, a chip, `</>`, a neural net and a broadcast signal. It reacts to the cursor, sends a shockwave on click, and comes apart as the hero scrolls away.
+2. **Opening title**: particles spell SIC × RVCE once per session. Any click, key or scroll skips it. Replay with `?intro=true`.
+3. **Marquee**: speeds up with scroll velocity.
+4. **About**: prose lights up at reading height; the spec card's frame is traced and its values decode.
+5. **Track scenes**: a small looping machine per card (code typing, network firing, sensors reporting) that speeds up on hover or focus, with 3D tilt and spotlight.
+6. **Team portraits**: duotone at rest, full colour on hover (always full colour on touch).
+7. **Journey trace**: a PCB trace routed between the five steps, drawn by scroll with a signal travelling along it.
+8. **Impact dot field**: ripples outward on entry, hover and click behind the count-up numbers.
+9. **Apply panel**: circuit traces converge on the panel and feed pulses into it.
+10. **Ambient layers**: aurora gradients, circuit SVG, cursor glow, scroll progress bar.
 
 ---
 
