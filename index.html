@@ -85,16 +85,20 @@
       text-wrap: balance;
     }
 
+    /* Trace that runs across the top of each section as it arrives */
+    .section-trace { position: absolute; top: 0; left: 0; width: 100%; height: 24px; overflow: visible; pointer-events: none; }
+    .section-trace path { fill: none; stroke-width: 2; }
+
     .section-header { margin-bottom: clamp(40px, 6vw, 80px); }
 
-    .section-kicker { color: var(--cyan); font-size: 1.0625rem; margin-bottom: 14px; }
+    .section-kicker { color: var(--muted); font-size: 1.0625rem; margin-bottom: 14px; }
 
     /* =============================================================
-       2. AMBIENT LAYERS (progress bar, cursor glow, aurora, traces)
+       2. SCROLL PROGRESS & LIVING BACKGROUND
     ============================================================= */
     #scroll-progress {
       position: fixed; inset: 0 0 auto 0; height: 3px;
-      background: linear-gradient(90deg, var(--cyan), var(--violet) 60%, var(--amber));
+      background: var(--cyan);
       transform: scaleX(0); transform-origin: left;
       z-index: 1200; pointer-events: none;
     }
@@ -106,13 +110,16 @@
       transition: opacity 0.4s;
     }
 
-    .aurora { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-    .aurora-blob { position: absolute; width: 1000px; height: 1000px; border-radius: 50%; mix-blend-mode: screen; }
+    .aurora { position: fixed; inset: 0 0 -20vh 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .aurora-blob { position: absolute; width: 1000px; height: 1000px; border-radius: 50%; will-change: transform; }
     .aurora-blob--cyan { top: 30%; left: -480px; background: radial-gradient(circle, rgba(79, 216, 232, 0.12), transparent 68%); }
     .aurora-blob--violet { bottom: -480px; right: -320px; background: radial-gradient(circle, rgba(124, 111, 255, 0.2), transparent 68%); }
     .aurora-blob--indigo { top: -560px; left: 40%; background: radial-gradient(circle, rgba(58, 72, 200, 0.24), transparent 68%); }
 
-    #circuit-layer { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; opacity: 0.14; }
+    #circuit-layer { will-change: transform; position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; opacity: 0.3; }
+    #circuit-layer path { fill: none; stroke-width: 1.5; }
+    #circuit-layer .c-base { stroke: #6f7bd0; stroke-dasharray: 5 7; opacity: 0.55; }
+    #circuit-layer .c-pulse { stroke-width: 2.5; stroke-linecap: round; }
 
     /* =============================================================
        3. NAVIGATION
@@ -187,8 +194,8 @@
       min-height: 56px; padding: 12px 28px; border-radius: var(--r-sm);
       transition: background 0.2s, border-color 0.2s, box-shadow 0.3s;
     }
-    .hero-btn-primary, .badge-btn-primary { background: var(--cyan); color: #04121a; box-shadow: 0 0 0 rgba(79, 216, 232, 0); }
-    .hero-btn-primary:hover, .badge-btn-primary:hover { background: #8cebf6; box-shadow: 0 8px 44px rgba(79, 216, 232, 0.4); }
+    .hero-btn-primary, .badge-btn-primary { background: var(--cyan); color: #04121a; }
+    .hero-btn-primary:hover, .badge-btn-primary:hover { background: #8cebf6; }
     .hero-btn-secondary, .badge-btn-secondary { border: 1px solid rgba(255, 255, 255, 0.26); }
     .hero-btn-secondary:hover, .badge-btn-secondary:hover { border-color: var(--cyan); background: rgba(79, 216, 232, 0.08); }
 
@@ -269,7 +276,7 @@
     .about-prose .section-title { margin-bottom: 36px; }
     .about-prose p { font-size: clamp(1.125rem, 1.5vw, 1.3rem); line-height: 1.6; margin-bottom: 1.1em; color: #d5daf5; max-width: 36em; }
     .about-prose strong { color: #fff; font-weight: 500; }
-    .about-prose .section-kicker { font-size: 1.0625rem; color: var(--cyan); margin-bottom: 14px; }
+    .about-prose .section-kicker { font-size: 1.0625rem; color: var(--muted); margin-bottom: 14px; }
 
     .stat-strip { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 24px; margin-top: 52px; }
     .strip-num { font-family: var(--f-display); font-weight: 700; font-size: clamp(2.8rem, 5vw, 4.4rem); line-height: 1; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
@@ -282,8 +289,11 @@
     .spec-frame { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
     .spec-frame rect { fill: none; stroke-width: 1.5; }
     .spec-frame .base { stroke: rgba(255, 255, 255, 0.1); }
-    .spec-frame .live { stroke: url(#spec-grad); }
+    .spec-frame .live { stroke: var(--cyan); }
     .spec-card-head { font-family: var(--f-display); font-weight: 600; font-size: 1.5rem; letter-spacing: -0.02em; margin-bottom: 14px; }
+    .spec-row > * { transition: transform 0.4s var(--ease-out), color 0.25s; }
+    .spec-row:hover > * { transform: translateX(8px); }
+    .spec-row:hover .spec-key { color: var(--cyan); }
     .spec-row { padding: 15px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 7.2em 1fr; gap: 16px; }
     .spec-row:last-child { padding-bottom: 0; }
     .spec-key { color: var(--muted); }
@@ -313,12 +323,11 @@
     #track-03 { --track: var(--amber); --track-text: var(--amber); }
     .track-card:hover, .track-card:focus-visible {
       border-color: var(--track);
-      box-shadow: 0 30px 80px -30px color-mix(in srgb, var(--track) 55%, transparent);
     }
 
     .track-scene {
       aspect-ratio: 320 / 210; border-bottom: 1px solid var(--line);
-      background: radial-gradient(ellipse at 50% 110%, color-mix(in srgb, var(--track) 26%, transparent), transparent 70%);
+      background: color-mix(in srgb, var(--track) 7%, var(--panel));
       color: var(--track);
     }
     .track-scene svg { width: 100%; height: 100%; overflow: visible; }
@@ -334,11 +343,11 @@
     ============================================================= */
     #mentors { padding: clamp(80px, 10vw, 140px) 0; }
     .roster-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 3.4vw, 48px) 20px; }
-    .roster-row { position: relative; }
+    .roster-row { position: relative; perspective: 900px; }
 
-    .roster-photo { position: relative; aspect-ratio: 4 / 4.7; overflow: hidden; border-radius: var(--r-lg); background: linear-gradient(160deg, #8f9dff, #55cfe0); }
-    .roster-row:nth-child(3n + 2) .roster-photo { background: linear-gradient(200deg, #a99bff, #6d7df5); }
-    .roster-row:nth-child(3n) .roster-photo { background: linear-gradient(160deg, #58d3e2, #7f8dff); }
+    .roster-photo { position: relative; aspect-ratio: 4 / 4.7; overflow: hidden; border-radius: var(--r-lg); background: #9db0f0; }
+    .roster-row:nth-child(3n + 2) .roster-photo { background: #b6aef2; }
+    .roster-row:nth-child(3n) .roster-photo { background: #8fd2de; }
     .roster-photo::after { content: ''; position: absolute; inset: 0; background: #f3f5ff; opacity: 0; transition: opacity 0.5s; }
     /* White studio backdrops multiply away into the gradient */
     .roster-photo img {
@@ -382,9 +391,9 @@
       transition: background 0.35s, color 0.35s, border-color 0.35s, box-shadow 0.5s;
     }
     .tl-item:nth-of-type(even) .tl-dot { right: auto; left: -46px; margin: 0 0 0 -26px; }
-    .tl-item.active .tl-dot { background: var(--cyan); border-color: var(--cyan); color: #04121a; box-shadow: 0 0 40px rgba(79, 216, 232, 0.5); }
-    .tl-item.active:nth-of-type(3) .tl-dot, .tl-item.active:nth-of-type(4) .tl-dot { background: var(--violet); border-color: var(--violet); color: #fff; box-shadow: 0 0 40px rgba(124, 111, 255, 0.6); }
-    .tl-item.active:nth-of-type(5) .tl-dot { background: var(--amber); border-color: var(--amber); box-shadow: 0 0 40px rgba(255, 183, 77, 0.5); }
+    .tl-item.active .tl-dot { background: var(--cyan); border-color: var(--cyan); color: #04121a; }
+    .tl-item.active:nth-of-type(3) .tl-dot, .tl-item.active:nth-of-type(4) .tl-dot { background: var(--violet); border-color: var(--violet); color: #fff; }
+    .tl-item.active:nth-of-type(5) .tl-dot { background: var(--amber); border-color: var(--amber); }
 
     .tl-step { color: var(--cyan); margin-bottom: 4px; }
     .tl-title { font-family: var(--f-display); font-weight: 700; font-size: clamp(1.55rem, 2.6vw, 2.2rem); line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 12px; }
@@ -398,17 +407,17 @@
     ============================================================= */
     #impact { padding: clamp(80px, 10vw, 140px) 0; }
     .impact-field { position: relative; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--panel); }
-    .dot-field { position: absolute; inset: 0; display: grid; place-items: center; }
-    .dot-field i { width: 4px; height: 4px; border-radius: 50%; background: #5f6cc9; opacity: 0.35; }
-    .impact-grid { position: relative; display: grid; grid-template-columns: 1fr 1fr; pointer-events: none; }
+    .dot-field { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .impact-field .impact-label { width: fit-content; background: var(--panel); box-shadow: 0 0 0 6px var(--panel); }
+    .impact-grid { position: relative; will-change: transform; display: grid; grid-template-columns: 1fr 1fr; pointer-events: none; }
     .impact-cell { padding: clamp(32px, 5vw, 68px) clamp(22px, 4vw, 60px); border-bottom: 1px solid var(--line); }
     .impact-cell:nth-child(odd) { border-right: 1px solid var(--line); }
     .impact-cell:nth-child(n + 3) { border-bottom: 0; }
     .impact-num {
       font-family: var(--f-display); font-weight: 700; line-height: 0.95; letter-spacing: -0.06em;
-      font-size: clamp(3.4rem, 11.5vw, 10rem); font-variant-numeric: tabular-nums; margin-bottom: 14px; text-shadow: 0 0 34px var(--panel);
+      font-size: clamp(3.4rem, 11.5vw, 10rem); font-variant-numeric: tabular-nums; margin-bottom: 14px;
     }
-    .impact-label { font-size: clamp(1rem, 1.4vw, 1.2rem); line-height: 1.45; color: #c3c9ea; text-shadow: 0 0 10px var(--panel), 0 0 10px var(--panel); }
+    .impact-label { font-size: clamp(1rem, 1.4vw, 1.2rem); line-height: 1.45; color: #c3c9ea; }
 
     /* =============================================================
        12. FAQ
@@ -417,8 +426,12 @@
     .faq-layout { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
     .faq-layout .section-header { position: sticky; top: calc(var(--nav-h) + 40px); margin: 0; }
     .faq-layout .section-title { font-size: clamp(2.3rem, 4.2vw, 3.6rem); }
-    .faq-item { border-bottom: 1px solid var(--line); }
-    .faq-item:first-child { border-top: 1px solid var(--line); }
+    .faq-item { position: relative; }
+    .faq-item::after, .faq-item:first-child::before {
+      content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: rgba(255, 255, 255, 0.2);
+      transform: scaleX(var(--rule, 1)); transform-origin: left;
+    }
+    .faq-item:first-child::before { bottom: auto; top: 0; }
     .faq-trigger {
       width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 26px 0; text-align: left;
       font-family: var(--f-display); font-weight: 600; font-size: clamp(1.15rem, 1.6vw, 1.35rem); line-height: 1.3; letter-spacing: -0.015em; transition: color 0.2s;
@@ -443,14 +456,11 @@
     #apply-traces .t-pulse { stroke-width: 3; stroke-linecap: round; }
     .apply-inner {
       position: relative; max-width: 800px; margin: 0 auto; text-align: center;
-      background: linear-gradient(180deg, #111838, #0a0f24); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 10px;
+      background: var(--panel); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: var(--r-lg);
       padding: clamp(48px, 7vw, 88px) clamp(22px, 5vw, 72px);
-      box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6), 0 0 110px rgba(124, 111, 255, 0.2);
     }
     .apply-headline {
       font-family: var(--f-display); font-weight: 700; font-size: clamp(2.6rem, 7vw, 5.25rem); line-height: 0.98; letter-spacing: -0.05em; margin-bottom: 26px; padding-bottom: 0.06em;
-      background: linear-gradient(100deg, #fff 20%, #7fe9f5 42%, #a89fff 60%, #fff 82%); background-size: 260% 100%;
-      -webkit-background-clip: text; background-clip: text; color: transparent;
     }
     .apply-sub { color: #b9bfdf; max-width: 34em; margin: 0 auto 38px; }
     .apply-btns { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
@@ -460,7 +470,7 @@
        14. FOOTER
     ============================================================= */
     footer { position: relative; z-index: 5; border-top: 1px solid var(--line); background: #04060d; padding: 0 var(--gutter); }
-    .footer-brand-lockup { display: flex; align-items: center; gap: clamp(22px, 4vw, 48px); padding: clamp(44px, 6vw, 72px) 0; max-width: 1280px; margin: 0 auto; }
+    .footer-brand-lockup { display: flex; align-items: center; justify-content: center; gap: clamp(22px, 4vw, 48px); padding: clamp(44px, 6vw, 72px) 0; max-width: 1280px; margin: 0 auto; }
     .footer-samsung-logo { height: clamp(34px, 5vw, 56px); width: auto; }
     .footer-rvce-logo { height: clamp(42px, 6vw, 72px); width: auto; }
     .footer-lockup-divider { width: 1px; align-self: stretch; background: var(--line); }
@@ -476,6 +486,29 @@
     .footer-social-icons a:hover { color: var(--cyan); border-color: var(--cyan); }
     .footer-social-icons svg { width: 18px; height: 18px; fill: currentColor; }
     .footer-bar { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 24px; padding: 22px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; max-width: 1280px; margin: 0 auto; }
+    @media (max-width: 1500px) { .footer-bar { padding-right: 84px; } }
+
+    /* Back to top: the border fills in as the page is read */
+    #to-top {
+      position: fixed; right: clamp(16px, 2.4vw, 36px); bottom: clamp(16px, 2.4vw, 36px); z-index: 900;
+      width: 52px; height: 52px; display: grid; place-items: center; overflow: hidden;
+      background: var(--bg); color: var(--text); border-radius: var(--r-md);
+      visibility: hidden; opacity: 0; transition: background 0.2s, color 0.2s;
+    }
+    #to-top:hover { background: var(--cyan); color: #04121a; }
+    #to-top .ring { position: absolute; inset: 0; width: 100%; height: 100%; }
+    #to-top .ring path { fill: none; stroke-width: 2; }
+    #to-top .ring .base { stroke: rgba(255, 255, 255, 0.2); }
+    #to-top .ring .fill { stroke: var(--cyan); stroke-dasharray: 1; stroke-dashoffset: 1; }
+
+    /* Button labels roll over on hover */
+    .roll { display: inline-block; position: relative; overflow: hidden; vertical-align: bottom; line-height: 1.4; }
+    .roll > span { display: block; transition: transform 0.45s var(--ease-out); }
+    .roll::after { content: attr(data-label) / ''; position: absolute; left: 0; top: 0; transform: translateY(105%); transition: transform 0.45s var(--ease-out); }
+    @media (hover: hover) {
+      a:hover > .roll > span, a:hover .badge-main .roll > span { transform: translateY(-105%); }
+      a:hover > .roll::after, a:hover .badge-main .roll::after { transform: none; }
+    }
 
     /* =============================================================
        15. RESPONSIVE
@@ -551,23 +584,13 @@
     <div class="aurora-blob aurora-blob--cyan"></div>
   </div>
 
-  <!-- CIRCUIT SVG LAYER -->
-  <svg id="circuit-layer" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900"
-    preserveAspectRatio="xMidYMid slice">
-    <path id="path-a" d="M 120 0 L 120 180 L 320 180 L 320 420 L 520 420 L 520 680 L 720 680 L 720 900" fill="none"
-      stroke="#4fd8e8" stroke-width="1.5" stroke-dasharray="5 7" />
-    <circle r="3.5" fill="#4fd8e8" opacity="0.9">
-      <animateMotion dur="10s" repeatCount="indefinite">
-        <mpath href="#path-a" />
-      </animateMotion>
-    </circle>
-    <path id="path-b" d="M 1120 0 L 1120 200 L 1280 200 L 1280 480 L 1380 480 L 1380 900" fill="none"
-      stroke="#7c6fff" stroke-width="1.5" stroke-dasharray="5 7" />
-    <circle r="3.5" fill="#7c6fff" opacity="0.9">
-      <animateMotion dur="13s" repeatCount="indefinite" begin="4s">
-        <mpath href="#path-b" />
-      </animateMotion>
-    </circle>
+  <!-- CIRCUIT LAYER: anime.js sends the pulses -->
+  <svg id="circuit-layer" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+    <path class="c-base" d="M120 0V180H320V420H520V680H720V900" /><path class="c-pulse" stroke="#4fd8e8" stroke-dasharray="0 9999" d="M120 0V180H320V420H520V680H720V900" />
+    <path class="c-base" d="M1120 0V200H1280V480H1380V900" /><path class="c-pulse" stroke="#7c6fff" stroke-dasharray="0 9999" d="M1120 0V200H1280V480H1380V900" />
+    <path class="c-base" d="M0 300H200V560H60V900" /><path class="c-pulse" stroke="#ffb74d" stroke-dasharray="0 9999" d="M0 300H200V560H60V900" />
+    <path class="c-base" d="M1440 140H1010V330H880V610H1130V900" /><path class="c-pulse" stroke="#4fd8e8" stroke-dasharray="0 9999" d="M1440 140H1010V330H880V610H1130V900" />
+    <path class="c-base" d="M640 0V120H460V300H0" /><path class="c-pulse" stroke="#7c6fff" stroke-dasharray="0 9999" d="M640 0V120H460V300H0" />
   </svg>
 
   <!-- NAVIGATION BAR -->
@@ -730,7 +753,6 @@
         <div class="spec-col">
           <div class="spec-card card-spotlight">
             <svg class="spec-frame" aria-hidden="true">
-              <defs><linearGradient id="spec-grad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4fd8e8" /><stop offset="1" stop-color="#7c6fff" /></linearGradient></defs>
               <rect class="base" x="0" y="0" width="100%" height="100%" rx="6" />
               <rect class="live" x="0" y="0" width="100%" height="100%" rx="6" />
             </svg>
@@ -1124,7 +1146,7 @@
       </div>
 
       <div class="impact-field">
-        <div class="dot-field" id="dot-field" aria-hidden="true"></div>
+        <canvas class="dot-field" id="dot-field" aria-hidden="true"></canvas>
         <div class="impact-grid">
         <div class="impact-cell">
           <div class="impact-num" id="stat-campuses" data-target="200" data-suffix="+">200+</div>
@@ -1333,6 +1355,15 @@
 
   </footer>
 
+  <!-- BACK TO TOP -->
+  <button type="button" id="to-top" aria-label="Back to top">
+    <svg class="ring" viewBox="0 0 52 52" aria-hidden="true">
+      <path class="base" d="M26 1H48a3 3 0 0 1 3 3V48a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V4a3 3 0 0 1 3-3Z" />
+      <path class="fill" pathLength="1" d="M26 1H48a3 3 0 0 1 3 3V48a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V4a3 3 0 0 1 3-3Z" />
+    </svg>
+    <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7" /></svg>
+  </button>
+
   <!-- JAVASCRIPT: anime.js v5.1.0 (MIT), vendored so the page works offline -->
   <script src="assets/vendor/anime-5.1.0.umd.min.js"></script>
   <script>
@@ -1348,7 +1379,6 @@
     const clamp01 = v => Math.max(0, Math.min(1, v));
 
     if (!prefersReduced) document.documentElement.classList.add('has-motion');
-    else $('#circuit-layer').pauseAnimations();
 
     /* Run fn once, the first time el scrolls into view. The tall top margin also counts
        anything already scrolled past, so a fast flick never leaves content hidden. */
@@ -1555,8 +1585,8 @@
         const ry = yaw + px * 0.7, rx = S.tilt - py * 0.5;
         const cY = Math.cos(ry), sY = Math.sin(ry), cX = Math.cos(rx), sX = Math.sin(rx);
         const scale = base * S.scale, spread = leave * leave;
-        const shockR = S.shock * 720, shockOn = S.shock < 1;
         const near = [];
+        const shockR = S.shock * 720, shockOn = S.shock < 1;
 
         ctx.globalCompositeOperation = 'lighter';
         let fill = '';
@@ -1717,7 +1747,7 @@
     })();
 
     /* =============================================================
-       3. NAVIGATION, SCROLL PROGRESS, CURSOR GLOW
+       3. NAVIGATION, SCROLL PROGRESS, BACK TO TOP, BACKGROUND
     ============================================================= */
     const mainNav = $('#main-nav');
     const hamburger = $('#hamburger');
@@ -1732,6 +1762,32 @@
         bar.setAttribute('aria-valuenow', Math.round(p * 100));
         mainNav.classList.toggle('scrolled', window.scrollY > 40);
       }
+      window.addEventListener('scroll', update, { passive: true });
+      update();
+    })();
+
+    /* Back to top */
+    (function () {
+      const btn = $('#to-top'), fill = $('.fill', btn), arrow = $('.arrow', btn);
+      let shown = false;
+      function update() {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        fill.style.strokeDashoffset = 1 - (max > 0 ? clamp01(window.scrollY / max) : 0);
+        const show = window.scrollY > window.innerHeight * 0.8;
+        if (show === shown) return;
+        shown = show;
+        if (show) btn.style.visibility = 'visible';
+        animate(btn, {
+          opacity: show ? 1 : 0, y: show ? 0 : 20, duration: prefersReduced ? 0 : 400, ease: 'out(3)',
+          onComplete: () => { if (!shown) btn.style.visibility = 'hidden'; }
+        });
+      }
+      utils.set(btn, { y: 20 });
+      btn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+        $('.nav-logo').focus({ preventScroll: true });
+        if (!prefersReduced) animate(arrow, { y: [{ to: -40, duration: 260, ease: 'in(3)' }, { to: 40, duration: 0 }, { to: 0, duration: 420, ease: 'out(4)' }] });
+      });
       window.addEventListener('scroll', update, { passive: true });
       update();
     })();
@@ -1796,6 +1852,18 @@
       document.documentElement.addEventListener('mouseleave', () => { glow.style.opacity = '0'; });
     }
 
+    /* Living background: colour drifts, signals run the traces, scroll shifts the depth */
+    if (!prefersReduced) {
+      $$('.aurora-blob').forEach((b, i) => animate(b, {
+        x: [0, [160, -190, 210][i]], y: [0, [110, -130, -150][i]], scale: [1, 1.22],
+        duration: 13000 + i * 3500, ease: 'inOut(2)', loop: true, alternate: true
+      }));
+      $$('#circuit-layer .c-pulse').forEach((p, i) => animate(createDrawable(p), {
+        draw: ['0 0', '0.1 0.24', '0.6 0.74', '1 1'], duration: 5200 + i * 900, delay: i * 700, loopDelay: 600, ease: 'linear', loop: true, frameRate: 30
+      }));
+      animate('.aurora', { y: ['0vh', '-16vh'], ease: 'linear', autoplay: onScroll({ target: document.body, enter: 'top top', leave: 'bottom bottom', sync: 0.4 }) });
+    }
+
     /* =============================================================
        4. BUTTON FEEDBACK — ripple and magnetic pull
     ============================================================= */
@@ -1822,6 +1890,11 @@
       });
     }
 
+    $$('.hero-btn-primary, .hero-btn-secondary, .nav-cta-btn, .badge-main').forEach(el => {
+      const label = el.textContent.trim();
+      el.innerHTML = `<span class="roll" data-label="${label}"><span>${label}</span></span>`;
+    });
+
     /* =============================================================
        5. MARQUEE — scroll faster, it runs faster
     ============================================================= */
@@ -1843,10 +1916,12 @@
        6. HEADINGS & ABOUT
     ============================================================= */
     if (!prefersReduced) {
-      $$('.section-title').forEach(title => {
-        const { words } = splitText(title, { words: true });
-        utils.set(words, { opacity: 0, y: '0.7em', rotate: 4 });
-        onceInView(title, () => animate(words, { opacity: 1, y: '0em', rotate: 0, duration: 1000, delay: stagger(70), ease: 'out(4)' }), 0.4);
+      /* Headings rise out of a mask, word by word */
+      $$('.section-title, .apply-headline').forEach(title => {
+        const { words } = splitText(title, { words: { wrap: 'clip' } });
+        words.forEach(w => { w.parentElement.style.padding = '0.06em 0.06em 0.2em'; w.parentElement.style.margin = '-0.06em -0.06em -0.2em'; });
+        utils.set(words, { y: '125%' });
+        onceInView(title, () => animate(words, { y: '0%', duration: 1100, delay: stagger(65), ease: 'out(5)' }), 0.4);
       });
 
       /* Prose lights up word by word at reading height */
@@ -1920,7 +1995,8 @@
       });
 
       utils.set(cards, { opacity: 0, y: 120, rotateX: -28 });
-      const enter = list => animate(list, { opacity: 1, y: 0, rotateX: 0, duration: 1300, delay: stagger(140), ease: 'out(4)', onComplete: () => list.forEach(tilt) });
+      const enter = list => animate(list, { opacity: 1, y: 0, rotateX: 0, duration: 1300, delay: stagger(140), ease: 'out(4)', onComplete: () => list.forEach(tilt) })
+        && list.forEach((c, i) => animate($$('.pin', c), { opacity: [0, 1], x: [-10, 0], duration: 500, delay: stagger(55, { start: 650 + i * 140 }), ease: 'out(3)' }));
       const stacked = window.matchMedia('(max-width: 900px)').matches;
       stacked ? cards.forEach(c => onceInView(c, () => enter([c]), 0.05)) : onceInView($('.tracks-grid'), () => enter(cards), 0.05);
 
@@ -1998,6 +2074,7 @@
           const on = p >= stops[i] - 0.004;
           if (on === item.classList.contains('active')) return;
           item.classList.toggle('active', on);
+          if (on) animate($('.tl-copy', item), { x: [i % 2 || window.innerWidth <= 720 ? 44 : -44, 0], duration: 900, ease: 'out(4)' });
           if (on) animate(dots[i], { scale: [1.5, 1], rotate: [45, 0], duration: 800, ease: spring({ bounce: 0.5, duration: 600 }) });
         });
       }
@@ -2033,22 +2110,36 @@
     (function () {
       if (prefersReduced) return;
       const field = $('#dot-field'), box = $('.impact-field');
-      let cols = 0, rows = 0, dots = [], last = 0;
+      const ctx = field.getContext('2d');
+      let cols = 0, rows = 0, dots = [], last = 0, w = 0, h = 0;
 
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        const dx = w / cols, dy = h / rows;
+        for (const lit of [false, true]) {
+          ctx.fillStyle = lit ? '#4fd8e8' : '#5f6cc9';
+          dots.forEach((d, i) => {
+            if (lit && d.v < 0.02) return;
+            ctx.globalAlpha = lit ? Math.min(1, d.v) * 0.8 : 0.35;
+            ctx.beginPath();
+            ctx.arc((i % cols + 0.5) * dx, (Math.floor(i / cols) + 0.5) * dy, 2 + d.v * 3.4, 0, 6.283);
+            ctx.fill();
+          });
+        }
+      }
       function fill() {
-        const c = Math.max(10, Math.round(box.clientWidth / 38)), r = Math.max(8, Math.round(box.clientHeight / 38));
-        if (c === cols && r === rows) return;
-        cols = c; rows = r;
-        field.style.gridTemplateColumns = `repeat(${c}, 1fr)`;
-        field.innerHTML = '<i></i>'.repeat(c * r);
-        dots = [...field.children];
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = box.clientWidth; h = box.clientHeight;
+        field.width = w * dpr; field.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const c = Math.max(10, Math.round(w / 38)), r = Math.max(8, Math.round(h / 38));
+        if (c !== cols || r !== rows) { cols = c; rows = r; dots = Array.from({ length: c * r }, () => ({ v: 0 })); }
+        draw();
       }
       function ripple(from, strong) {
         animate(dots, {
-          scale: [{ to: strong ? 3.4 : 2.4, duration: 180, ease: 'out(2)' }, { to: 1, duration: 700, ease: 'out(3)' }],
-          opacity: [{ to: 0.95, duration: 180 }, { to: 0.35, duration: 700 }],
-          backgroundColor: [{ to: '#4fd8e8', duration: 180 }, { to: '#5f6cc9', duration: 700 }],
-          delay: stagger(strong ? 55 : 42, { grid: [cols, rows], from })
+          v: [{ to: strong ? 1.3 : 0.8, duration: 180, ease: 'out(2)' }, { to: 0, duration: 700, ease: 'out(3)' }],
+          delay: stagger(strong ? 55 : 42, { grid: [cols, rows], from }), onUpdate: draw, onComplete: draw
         });
       }
       function cellAt(e) {
@@ -2103,6 +2194,13 @@
       });
     }
 
+    /* Rules draw across, one after another */
+    if (!prefersReduced) {
+      const items = $$('.faq-item');
+      utils.set(items, { '--rule': 0 });
+      onceInView($('.faq-wrap'), () => animate(items, { '--rule': 1, duration: 1100, delay: stagger(110), ease: 'inOut(3)' }), 0.1);
+    }
+
     /* =============================================================
        12. APPLY — traces converge on the panel and feed it signal
     ============================================================= */
@@ -2125,13 +2223,81 @@
       const pulses = animate(createDrawable($$('.t-pulse', svg)), {
         draw: ['0 0', '0.15 0.35', '1 1'], duration: 1900, delay: stagger(230, { from: 'random' }), ease: 'inOut(2)', loop: true, loopDelay: 300, autoplay: false
       });
-      const shimmer = animate('.apply-headline', { backgroundPosition: ['100% 0%', '0% 0%'], duration: 5200, ease: 'inOut(2)', loop: true, alternate: true, autoplay: false });
       onceInView($('#apply'), () => {
         animate(base, { draw: ['0 0', '0 1'], duration: 1500, delay: stagger(50, { from: 'center' }), ease: 'inOut(3)' });
         animate('.apply-inner', { scale: [0.92, 1], opacity: [0, 1], duration: 1100, ease: 'out(4)' });
       }, 0.15);
-      whileInView($('#apply'), v => { v ? (pulses.play(), shimmer.play()) : (pulses.pause(), shimmer.pause()); });
+      whileInView($('#apply'), v => { v ? pulses.play() : pulses.pause(); });
     })();
+
+    /* =============================================================
+       13. FOOTER — the two marks part from the centre line
+    ============================================================= */
+    if (!prefersReduced) {
+      const [samsung, rvce] = $$('.footer-lockup-logo'), rule = $('.footer-lockup-divider');
+      utils.set(rule, { scaleY: 0 });
+      utils.set([samsung, rvce], { opacity: 0 });
+      onceInView($('.footer-brand-lockup'), () => createTimeline({ defaults: { duration: 1100, ease: 'out(4)' } })
+        .add(rule, { scaleY: 1, duration: 600, ease: 'inOut(3)' })
+        .add(samsung, { opacity: 1, x: [70, 0], clipPath: ['inset(0% 0% 0% 100%)', 'inset(0% 0% 0% 0%)'] }, 400)
+        .add(rvce, { opacity: 1, x: [-70, 0], clipPath: ['inset(0% 100% 0% 0%)', 'inset(0% 0% 0% 0%)'] }, 400), 0.4);
+    }
+
+    /* =============================================================
+       14. EXTRA MOTION
+    ============================================================= */
+    if (!prefersReduced) {
+      /* Hero lines slide apart at different speeds on the way out */
+      $$('.hero-line-wrap').forEach((line, i) => animate(line, {
+        x: ['0vw', [-7, 5, -3][i] + 'vw'], ease: 'linear',
+        autoplay: onScroll({ target: '#hero', enter: 'top top', leave: 'top bottom', sync: 0.6 })
+      }));
+
+      /* Small labels decode as they arrive */
+      $$('.section-kicker, .track-index').forEach(k => onceInView(k, () => {
+        k.style.minHeight = k.offsetHeight + 'px';
+        animate(k, { innerHTML: scrambleText({ text: k.textContent, chars: 'a-z0-9', duration: 900 }) });
+      }, 0.6));
+
+      /* A trace runs across the top of each section */
+      ['#tracks', '#mentors', '#journey', '#impact', '#faq'].forEach((id, i) => {
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('class', 'section-trace');
+        svg.setAttribute('viewBox', '0 0 1000 24');
+        svg.setAttribute('preserveAspectRatio', 'none');
+        svg.setAttribute('aria-hidden', 'true');
+        const d = i % 2 ? 'M1000 1H640L620 23H380L360 1H0' : 'M0 1H360L380 23H620L640 1H1000';
+        const color = ['#4fd8e8', '#7c6fff', '#ffb74d'][i % 3];
+        svg.innerHTML = `<path d="${d}" stroke="#ffffff" stroke-opacity=".16"/><path d="${d}" stroke="${color}"/>`;
+        $(id).prepend(svg);
+        const [base, run] = createDrawable($$('path', svg));
+        onceInView(svg, () => {
+          animate(base, { draw: ['0 0', '0 1'], duration: 1500, ease: 'inOut(3)' });
+          animate(run, { draw: ['0 0', '0.35 0.7', '1 1'], duration: 1900, ease: 'inOut(2)' });
+        }, 0);
+      });
+
+      /* Portraits lean toward the cursor; the role decodes */
+      if (isFinePointer) $$('.roster-row').forEach(row => {
+        const photo = $('.roster-photo', row), role = $('.roster-role', row), text = role.textContent;
+        const lean = createAnimatable(photo, { rotateX: 500, rotateY: 500, ease: 'out(3)' });
+        photo.addEventListener('pointermove', e => {
+          const b = row.getBoundingClientRect(), h = photo.offsetHeight;
+          lean.rotateY(((e.clientX - b.left) / b.width - 0.5) * 14);
+          lean.rotateX(-((e.clientY - b.top) / h - 0.5) * 10);
+        }, { passive: true });
+        photo.addEventListener('pointerleave', () => { lean.rotateX(0); lean.rotateY(0); });
+        row.addEventListener('pointerenter', () => animate(role, { innerHTML: scrambleText({ text, chars: 'a-z', duration: 550 }) }));
+      });
+
+      /* Footer columns settle in, icons hop on hover */
+      const cols = $$('.footer-col');
+      utils.set(cols, { opacity: 0, y: 36 });
+      onceInView($('.footer-grid'), () => animate(cols, { opacity: 1, y: 0, duration: 900, delay: stagger(100), ease: 'out(4)' }), 0.1);
+      $$('.footer-social-icons a').forEach(a => a.addEventListener('pointerenter', () => animate($('svg', a), {
+        y: [{ to: -5, duration: 130, ease: 'out(2)' }, { to: 0, ease: spring({ bounce: 0.6, duration: 450 }) }]
+      })));
+    }
   </script>
 </body>
 
